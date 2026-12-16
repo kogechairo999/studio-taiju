@@ -1,0 +1,1284 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>訪問ヘルパーの実務ノート｜X投稿・note・ポッドキャスト・LINEスタンプまとめ</title>
+<meta name="description" content="訪問ヘルパーの実務ノート（@helper_note）のまとめページ。過去のX投稿とnote記事をテーマ別に探せて、ポッドキャスト「碧の訪問メモ」、あおいと碧のLINEスタンプにもここから行けます。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Zen+Old+Mincho:wght@700;900&display=swap" rel="stylesheet" />
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+</style>
+<style>
+  :root{
+    --bg:#ffffff; --bg-soft:#eef4ec; --paper:#fbfdf9;
+    --ink:#1d2b1f; --ink-sub:#4c5d4f; --line:#d7e2d2;
+    --green:#2e6b34; --green-deep:#1e4d24; --green-soft:#dcebd6;
+    --aoi:#2f6f9f; --aoi-soft:#dcebf5;
+    --accent:#c96a1e; --accent-soft:#fbeedd;
+    --card:#ffffff; --shadow:0 2px 14px rgba(30,77,36,.08);
+    --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#121a13; --bg-soft:#1a261b; --paper:#16211
+7;
+      --ink:#e8f0e6; --ink-sub:#a9bda9; --line:#33452f;
+      --green:#7cc483; --green-deep:#a5d8a8; --green-soft:#243a24;
+      --aoi:#8fc3e8; --aoi-soft:#22384a;
+      --accent:#eda55c; --accent-soft:#3d2c17;
+      --card:#1a261b; --shadow:0 2px 14px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+    line-height:1.75;font-size:16px;-webkit-text-size-adjust:100%}
+  img{max-width:100%;display:block}
+  a{color:var(--green)}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 18px}
+  h1,h2{font-family:"Zen Old Mincho","Hiragino Mincho ProN",serif;line-height:1.4;margin:0}
+  h2{font-size:1.55rem;font-weight:900}
+  .sec-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .sec-head .mascot{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:top;border:2.5px solid var(--green-soft);flex:none}
+  .sec-head .mascot.blue{border-color:var(--aoi-soft)}
+  .duo-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+  .duo-strip figure{margin:0}
+  .duo-strip img{border-radius:14px;box-shadow:var(--shadow);width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top}
+  .duo-strip figcaption{text-align:center;font-size:.8rem;font-weight:700;margin-top:5px;color:var(--ink-sub)}
+  @media (max-width:760px){.duo-strip{grid-template-columns:repeat(2,1fr)}}
+  .stamp-sets{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+  @media (max-width:760px){.stamp-sets{grid-template-columns:1fr}}
+  .set-card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+  .set-card.aoi{border-color:var(--aoi)}
+  .set-card.midori{border-color:#06c755}
+  .set-card h3{font-family:"Zen Old Mincho",serif;font-size:1.25rem;margin:0 0 4px}
+  .set-card .count{font-weight:900;font-size:.85rem;color:var(--ink-sub)}
+  .set-card p{color:var(--ink-sub);font-size:.93rem}
+  .stamp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+  .stamp-grid figure{margin:0;text-align:center}
+  .stamp-grid img{width:100%;aspect-ratio:1/1;object-fit:contain;background:var(--bg-soft);border-radius:12px;padding:4px}
+  .stamp-grid figcaption{font-size:.75rem;font-weight:700;margin-top:3px}
+  .guide{display:flex;gap:14px;align-items:flex-start;background:var(--bg-soft);border-radius:var(--radius);padding:16px 18px;margin-top:16px}
+  .guide img{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:top;flex:none;border:2.5px solid var(--card)}
+  .guide p{margin:0;font-size:.93rem}
+  .guide b.name{color:var(--green-deep)}
+  .sec-head .en{font-size:.78rem;font-weight:700;letter-spacing:.14em;color:var(--green)}
+  section{padding:38px 0 14px}
+  .lead{color:var(--ink-sub);margin:6px 0 20px}
+  /* hero */
+  .hero{background:var(--bg-soft);border-bottom:3px solid var(--green);padding:40px 0 34px}
+  .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:center}
+  .hero h1{font-size:2.1rem;font-weight:900}
+  .hero h1 .sub{display:block;font-size:1rem;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;color:var(--green);letter-spacing:.06em;margin-bottom:8px}
+  .hero p{color:var(--ink-sub);margin:14px 0 0}
+  .hero-imgs{display:flex;gap:12px;justify-content:center}
+  .hero-imgs figure{margin:0;width:46%}
+  .hero-imgs img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:1/1.55;object-fit:cover;object-position:top}
+  .hero-imgs figcaption{text-align:center;font-size:.82rem;font-weight:700;margin-top:6px}
+  .quick{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;
+    padding:10px 20px;border-radius:999px;font-weight:900;text-decoration:none;font-size:.95rem;border:2px solid var(--green)}
+  .btn-solid{background:var(--green);color:#fff}
+  @media (prefers-color-scheme: dark){.btn-solid{color:#0e1a0f}}
+  .btn-ghost{background:transparent;color:var(--green)}
+  /* nav */
+  .toc{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+  .toc .wrap{display:flex;gap:4px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+  .toc a{white-space:nowrap;text-decoration:none;color:var(--ink);font-weight:700;font-size:.9rem;padding:8px 12px;border-radius:999px;min-height:36px;display:inline-flex;align-items:center}
+  .toc a:hover{background:var(--bg-soft)}
+  /* search + archive */
+  .searchbox{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 12px}
+  .searchbox input[type="search"]{flex:1 1 260px;min-height:48px;padding:10px 16px;font-size:1rem;
+    border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 20px}
+  .chip{min-height:40px;padding:6px 16px;border-radius:999px;border:1.5px solid var(--line);
+    background:var(--card);color:var(--ink);font-weight:700;font-size:.88rem;cursor:pointer;font-family:inherit}
+  .chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+  @media (prefers-color-scheme: dark){.chip[aria-pressed="true"]{color:#0e1a0f}}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .post{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+  .post .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.8rem;color:var(--ink-sub)}
+  .tag{font-weight:900;font-size:.75rem;padding:2px 10px;border-radius:999px;background:var(--green-soft);color:var(--green-deep)}
+  .tag.aoi{background:var(--aoi-soft);color:var(--aoi)}
+  .tag.acc{background:var(--accent-soft);color:var(--accent)}
+  .post h3{margin:0;font-size:1.05rem;line-height:1.5}
+  .post p{margin:0;color:var(--ink-sub);font-size:.92rem;flex:1}
+  .post a.go{font-weight:900;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+  .empty{display:none;border:1.5px dashed var(--line);border-radius:var(--radius);padding:22px;text-align:center;color:var(--ink-sub)}
+  /* note list */
+  .note-list{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+  .note-row{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:14px 18px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow)}
+  .note-row:hover{border-color:var(--green)}
+  .note-row .t{font-weight:700;flex:1;line-height:1.5}
+  .note-row .d{font-size:.8rem;color:var(--ink-sub);white-space:nowrap}
+  .price{font-weight:900;font-size:.8rem;padding:3px 12px;border-radius:999px;background:var(--green-soft);color:var(--green-deep);white-space:nowrap}
+  .price.paid{background:var(--accent-soft);color:var(--accent)}
+  /* podcast */
+  .pod{background:var(--green-deep);color:#eef6ec;border-radius:22px;padding:28px;display:grid;grid-template-columns:280px 1fr;gap:26px;align-items:center}
+  @media (prefers-color-scheme: dark){.pod{background:#1d3520}}
+  .pod img{border-radius:16px}
+  .pod h3{font-family:"Zen Old Mincho",serif;font-size:1.35rem;margin:4px 0 8px}
+  .pod p{margin:0 0 10px;color:#cfe3cb}
+  .pod .ep{background:rgba(255,255,255,.1);border-radius:14px;padding:14px 16px;margin:14px 0}
+  .pod .ep b{font-size:1.02rem}
+  .pod .btn{border-color:#fff}
+  .pod .btn-solid{background:#fff;color:var(--green-deep)}
+  .pod .btn-ghost{color:#fff}
+  .howto{margin-top:16px;background:var(--bg-soft);border-radius:var(--radius);padding:18px 20px}
+  .howto ol{margin:8px 0 0;padding-left:1.3em}
+  .howto li{margin:4px 0}
+  code{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:2px 8px;font-size:.85rem;word-break:break-all}
+  /* characters */
+  .chars{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .char{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+  .char img{width:100%;height:300px;object-fit:cover;object-position:top}
+  .char .body{padding:18px 20px}
+  .char h3{margin:0 0 6px;font-size:1.2rem}
+  .char h3 span{font-size:.85rem;color:var(--ink-sub);font-weight:700}
+  .char p{margin:0;color:var(--ink-sub);font-size:.93rem}
+  /* stamps */
+  .stamp-hero{border:2.5px solid #06c755;border-radius:22px;padding:26px;background:var(--paper);box-shadow:var(--shadow)}
+  .stamp-hero .flag{display:inline-block;background:#06c755;color:#fff;font-weight:900;font-size:.8rem;padding:4px 14px;border-radius:999px;letter-spacing:.05em}
+  .stamp-flex{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center;margin-top:14px}
+  .stamp-flex img{border-radius:16px;width:100%;aspect-ratio:1/1;object-fit:cover}
+  .stamp-hero h3{font-family:"Zen Old Mincho",serif;font-size:1.45rem;margin:8px 0}
+  .stamp-hero p{color:var(--ink-sub);margin:0 0 12px}
+  .scene-chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}
+  .scene-chips span{background:var(--bg-soft);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-weight:700;font-size:.86rem}
+  .btn-line{background:#06c755;border-color:#06c755;color:#fff}
+  .stamp-others{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:18px}
+  .stamp-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+  .stamp-card h3{margin:0 0 6px;font-size:1.05rem}
+  .stamp-card p{margin:0 0 10px;color:var(--ink-sub);font-size:.92rem}
+  .stamp-card a{font-weight:900;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+  .duo-head{margin-top:30px}
+  .duo-head h3{font-family:"Zen Old Mincho",serif;font-size:1.3rem;margin:0 0 4px}
+  .duo-head p{color:var(--ink-sub);margin:0;font-size:.93rem}
+  .duo-sets{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}
+  @media (max-width:760px){.duo-sets{grid-template-columns:1fr}}
+  .duo-sets .set-card .price-line{font-weight:900;color:var(--green-deep);font-size:.95rem}
+  .duo-main-img{width:100%;max-width:300px;margin:12px auto;border-radius:14px;background:var(--bg-soft);padding:8px}
+  .upcoming{margin-top:16px;border:1.5px dashed var(--accent);background:var(--accent-soft);border-radius:var(--radius);padding:14px 18px;font-size:.93rem}
+  .upcoming b{color:var(--accent)}
+  /* affiliate */
+  .policy{background:var(--accent-soft);border-radius:var(--radius);padding:18px 20px}
+  .policy p{margin:0}
+  .affi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:16px}
+  .affi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+  .affi h3{margin:0 0 6px;font-size:1.02rem}
+  .affi p{margin:0;color:var(--ink-sub);font-size:.92rem}
+  .soon{display:inline-block;margin-top:10px;font-size:.78rem;font-weight:900;color:var(--accent);background:var(--accent-soft);padding:2px 12px;border-radius:999px}
+  .prod-sub{font-family:"Zen Old Mincho",serif;font-size:1.25rem;margin:30px 0 4px}
+  .prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:14px}
+  .prod{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+  .prod h3{margin:0;font-size:1.02rem;line-height:1.55}
+  .prod p{margin:0;color:var(--ink-sub);font-size:.92rem;flex:1}
+  .prod .price-line{font-weight:900;color:var(--green-deep);font-size:1rem}
+  .prod .price-line .ref{font-size:.78rem;color:var(--ink-sub);font-weight:700}
+  .prod a.go{font-weight:900;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+  .ad-note{font-size:.8rem;color:var(--ink-sub)}
+  .corner-notes{background:var(--bg-soft);border-radius:var(--radius);padding:16px 20px;margin-top:22px}
+  .corner-notes ul{margin:6px 0 0;padding-left:1.3em}
+  .corner-notes li{margin:4px 0}
+  /* apps */
+  .apps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:16px}
+  .app-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+  .app-card h3{margin:0;font-size:1.08rem;line-height:1.5}
+  .app-card p{margin:0;color:var(--ink-sub);font-size:.93rem;flex:1}
+  .app-badge{display:inline-block;align-self:flex-start;font-size:.75rem;font-weight:900;padding:3px 12px;border-radius:999px;background:var(--green-soft);color:var(--green-deep)}
+  .apps-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+  .app-feature{border:2.5px solid var(--green);border-radius:22px;padding:26px;background:var(--paper);box-shadow:var(--shadow);margin-top:6px}
+  .app-feature .flag{display:inline-block;background:var(--green);color:#fff;font-weight:900;font-size:.8rem;padding:4px 14px;border-radius:999px;letter-spacing:.05em}
+  @media (prefers-color-scheme: dark){.app-feature .flag{color:#0e1a0f}}
+  .app-feature h3{font-family:"Zen Old Mincho",serif;font-size:1.5rem;margin:10px 0 6px;line-height:1.4}
+  .app-feature p{color:var(--ink-sub);margin:0 0 14px}
+  .goods-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:16px}
+  .good{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+  .good h3{margin:0 0 6px;font-size:1.02rem;line-height:1.5}
+  .good h3 .when{font-size:.78rem;color:var(--green-deep);font-weight:900;display:block;margin-bottom:2px}
+  .good p{margin:0;color:var(--ink-sub);font-size:.92rem}
+  .goods-sub{font-family:"Zen Old Mincho",serif;font-size:1.25rem;margin:30px 0 4px}
+  .rainwear-box{background:var(--bg-soft);border-radius:var(--radius);padding:18px 20px;margin-top:18px}
+  .rainwear-box h3{margin:0 0 8px;font-size:1.05rem}
+  .rainwear-box ul{margin:8px 0 0;padding-left:1.3em}
+  .rainwear-box li{margin:5px 0}
+  footer{margin-top:40px;border-top:3px solid var(--green);background:var(--bg-soft);padding:30px 0 40px}
+  footer .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  footer p{color:var(--ink-sub);font-size:.88rem}
+  /* page switching + index */
+  .toc a[aria-current="page"]{background:var(--green);color:#fff}
+  @media (prefers-color-scheme: dark){.toc a[aria-current="page"]{color:#0e1a0f}}
+  .toc a.nav-affi{color:var(--accent);font-weight:900}
+  .toc a.nav-affi[aria-current="page"]{background:var(--accent);color:#fff}
+  .index-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+  .index-card{display:block;background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:18px 20px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow)}
+  .index-card b{display:block;font-size:1.08rem;margin-bottom:4px}
+  .index-card span{color:var(--ink-sub);font-size:.9rem}
+  .index-card .go{color:var(--green);font-weight:900;font-size:.92rem}
+  .index-card.affi{border:2.5px solid var(--accent);background:var(--accent-soft)}
+  @media (max-width:760px){
+    .hero-grid,.pod,.chars,.stamp-flex{grid-template-columns:1fr}
+    .hero{padding:30px 0 26px}
+    .hero h1{font-size:1.65rem}
+    h2{font-size:1.35rem}
+    .pod img{max-width:280px;margin:0 auto}
+    .char img{height:260px}
+    .quick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .quick .btn{padding:10px 6px;font-size:.88rem;text-align:center}
+    section{padding:32px 0 10px}
+  }
+</style>
+</head>
+<body>
+<header class="hero" data-page="home">
+  <div class="wrap hero-grid">
+    <div>
+      <h1><span class="sub">訪問ヘルパーの実務ノート</span>現場の知恵を、<br />探せる場所に。</h1>
+      <p>訪問介護の現場で役立つ知識を、図解つきで毎日発信してきた「訪問ヘルパーの実務ノート」（𝕏：@helper_note）のまとめページです。過去の投稿やnote記事はテーマから探せて、ポッドキャスト「碧の訪問メモ」と、あおいと碧のLINEスタンプにも、ここから行けます。</p>
+      <div class="quick">
+        <a class="btn btn-solid" href="#/archive">過去の投稿を探す</a>
+        <a class="btn btn-ghost" href="#/tools">おすすめの道具を見る</a>
+        <a class="btn btn-ghost" href="#/podcast">ポッドキャストを聴く</a>
+        <a class="btn btn-ghost" href="#/stamps">LINEスタンプを見る</a>
+        <a class="btn btn-ghost" href="#/apps">アプリ紹介を見る</a>
+      </div>
+    </div>
+    <div class="hero-imgs">
+      <figure><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mi="i0" alt="水色のポロシャツを着たヘルパー、あおいの全身イラスト" /><figcaption>あおい（介護福祉士）</figcaption></figure>
+      <figure><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mi="i1" alt="緑のポロシャツを着たヘルパー、碧の全身イラスト" /><figcaption>碧（みどり）</figcaption></figure>
+    </div>
+  </div>
+</header>
+<nav class="toc" aria-label="メニュー">
+  <div class="wrap">
+    <a href="#/" data-route="home">トップ</a><a href="#/chars" data-route="chars">あおいと碧</a><a href="#/archive" data-route="archive">𝕏投稿</a><a href="#/note" data-route="note">note記事</a><a href="#/podcast" data-route="podcast">ポッドキャスト</a><a href="#/apps" data-route="apps">アプリ紹介</a><a href="#/tools" data-route="tools" class="nav-affi">おすすめの道具</a><a href="#/stamps" data-route="stamps">LINEスタンプ</a>
+  </div>
+</nav>
+<main class="wrap">
+<div class="duo-strip" data-page="home" aria-label="あおいと碧のイラスト">
+  <figure><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mi="i0" alt="手を振るあおい" /><figcaption>あおい</figcaption></figure>
+  <figure><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mi="i2" alt="ノートを持つ碧" /><figcaption>碧の訪問メモ</figcaption></figure>
+  <figure><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mi="i3" alt="デフォルメ姿の碧" /><figcaption>碧（スタンプの姿）</figcaption></figure>
+  <figure><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mi="i4" alt="手を振るデフォルメ姿の碧" /><figcaption>いってきます！</figcaption></figure>
+</div>
+
+<section id="index" data-page="home">
+  <div class="sec-head"><h2>目次</h2><span class="en">INDEX</span></div>
+  <p class="lead">コーナーごとにページを分けました。見たいページを選んでください。上のメニューからも、いつでも各ページへ行けます。</p>
+  <div class="index-grid">
+    <a class="index-card affi" href="#/tools"><b>おすすめの道具</b><span>現場で実際に使って「これは助かった」と思えた道具の紹介です。雨の日・雪の日のグッズとシューズもこちらにあります（Amazonへの広告リンクを含みます）。</span><br /><span class="go">ページを見る →</span></a>
+    <a class="index-card" href="#/chars"><b>あおいと碧の紹介</b><span>実務ノートの投稿や記事、スタンプを届ける、同期コンビの2人の紹介です。</span><br /><span class="go">ページを見る →</span></a>
+    <a class="index-card" href="#/archive"><b>𝕏投稿アーカイブ</b><span>過去の投稿を、分野のボタンや言葉の検索で探せます。</span><br /><span class="go">ページを見る →</span></a>
+    <a class="index-card" href="#/note"><b>note記事一覧</b><span>𝕏の投稿より一歩深くまとめた記事です。無料で読めるものと、有料のものがあります。</span><br /><span class="go">ページを見る →</span></a>
+    <a class="index-card" href="#/podcast"><b>ポッドキャスト</b><span>碧が現場で教わったことを話す「碧の訪問メモ」です。</span><br /><span class="go">ページを見る →</span></a>
+    <a class="index-card" href="#/apps"><b>介護に役立つアプリ紹介</b><span>介護の現場から生まれたアプリの紹介と、テスター募集の案内です。</span><br /><span class="go">ページを見る →</span></a>
+    <a class="index-card" href="#/stamps"><b>LINEスタンプ紹介</b><span>あおいと碧の、販売中のLINEスタンプです。報連相スタンプがいちばんのおすすめです。</span><br /><span class="go">ページを見る →</span></a>
+  </div>
+</section>
+
+<section id="archive" data-page="archive">
+  <div class="sec-head"><img loading="lazy" decoding="async" class="mascot blue" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mi="i0" alt="" /><h2>過去の𝕏投稿を探す</h2><span class="en">X ARCHIVE</span></div>
+  <p class="lead">分野のボタンか、言葉の検索で絞り込めます。気になる投稿は、そのまま𝕏で読めます。新しい投稿は毎日、<a href="https://x.com/helper_note" target="_blank" rel="noopener">@helper_note</a> で出しています。</p>
+  <div class="searchbox">
+    <input type="search" id="q" placeholder="たとえば「入浴」「カイロ」「手洗い」で検索" aria-label="投稿を検索" />
+  </div>
+  <div class="chips" role="group" aria-label="分野で絞り込み">
+    <button class="chip" data-cat="all" aria-pressed="true">すべて</button>
+    <button class="chip" data-cat="家事援助" aria-pressed="false">家事援助</button>
+    <button class="chip" data-cat="身体介護" aria-pressed="false">身体介護</button>
+    <button class="chip" data-cat="あるある" aria-pressed="false">訪問介護あるある</button>
+    <button class="chip" data-cat="役立つ情報" aria-pressed="false">役立つ情報</button>
+    <button class="chip" data-cat="制度" aria-pressed="false">制度の新しい動き</button>
+  </div>
+  <div class="grid" id="posts">
+    <article class="post" data-cat="家事援助" data-text="結露 窓 朝 訪問 カビ 拭く 記録 相談">
+      <div class="meta"><span class="tag">家事援助</span><time>2026年12月16日</time></div>
+      <h3>朝の訪問、窓がびっしょり ― 結露を見つけたら</h3>
+      <a class="go" href="https://x.com/helper_note/status/2133124247384129963" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-cat="試験・資格" data-text="介護福祉士 試験 受験票 ハガキ 試験センター 会場 見込 証明書">
+      <div class="meta"><span class="tag">試験・資格</span><time>2026年12月15日</time></div>
+      <h3>来年、介護福祉士試験を受ける方へ ― 受験票、届きましたか？</h3>
+      <p>来年1月31日の介護福祉士試験の受験票はハガキで届きます。12月11日に発送済みで、21日に届かなければ試験センターへ電話を。会場は受験票で初めて分かります。</p>
+      <a class="go" href="https://x.com/helper_note/status/2132754429384507440" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-cat="家事援助" data-text="加湿器 水 継ぎ足し 細菌 タンク 洗う 水道水 残り水">
+      <div class="meta"><span class="tag">家事援助</span><time>2026年12月14日</time></div>
+      <h3>加湿器の水は、継ぎ足さない</h3>
+      <p>継ぎ足すと、古い水で増えた細菌がそのまま残ります。残り水は全部捨ててタンクを洗い、新しい水道水に入れ替えます。</p>
+      <a class="go" href="https://x.com/helper_note/status/2132365782269219173" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="お昼ごはんは移動の合間に 休憩の決まり 休憩 昼食">
+      <div class="meta"><time>2026年12月13日</time></div>
+      <h3>お昼ごはんは移動の合間に（休憩の決まり）</h3>
+      <a class="go" href="https://x.com/helper_note/status/2132003544639418862" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-cat="身体介護" data-text="重ね着 着替え 脱健着患 冬 順番 着脱">
+      <div class="meta"><span class="tag">身体介護</span><time>2026年12月12日</time></div>
+      <h3>冬の重ね着の着替えの順番（脱健着患）</h3>
+      <p>冬は服を何枚も重ねるので、着替えの順番が大事です。脱ぐときは健側から、着るときは患側から。「脱健着患」の覚え方でまとめました。</p>
+      <a class="go" href="https://x.com/helper_note/status/2131750027093737618" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-cat="家事援助" data-text="トイレ 掃除 洗剤 1種類 混ぜる">
+      <div class="meta"><span class="tag">家事援助</span><time>2026年12月11日</time></div>
+      <h3>トイレ掃除は、洗剤1種類だけ</h3>
+      <p>トイレの掃除で使う洗剤は、その日は1種類だけに。種類の違う洗剤を混ぜて使う危なさを避ける、基本の話です。</p>
+      <a class="go" href="https://x.com/helper_note/status/2131323009311113260" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-cat="制度" data-text="106万円の壁 社会保険 週20時間 パート 登録ヘルパー">
+      <div class="meta"><span class="tag">制度の新しい動き</span><time>2026年12月10日</time></div>
+      <h3>「106万円の壁」はなくなりました</h3>
+      <p>2026年10月から、勤め先の社会保険に入るかどうかは月8.8万円ではなく「週20時間以上」などで決まります。パート・登録ヘルパーの働き方に直結する話です。</p>
+      <a class="go" href="https://note.com/helper_note/n/n7511c4d9e1fa" target="_blank" rel="noopener">noteで詳しく読む →</a>
+    </article>
+    <article class="post" data-cat="役立つ情報" data-text="ニット帽 ヘルメット 自転車 冬 ずれる">
+      <div class="meta"><span class="tag">役立つ情報</span><time>2026年12月9日</time></div>
+      <h3>冬のニット帽、そのままヘルメットの下にしない</h3>
+      <p>頭とヘルメットの間に何かかぶると、ずれたり落ちたりするおそれがあります。かぶり直したあとの確かめ方（先端の位置・あごひも・調整具）までまとめました。</p>
+      <a class="go" href="https://x.com/helper_note/status/2130569933604139242" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-cat="あるある" data-text="家族には言わないで 内緒 秘密 記録 安全">
+      <div class="meta"><span class="tag">訪問介護あるある</span><time>2026年12月8日</time></div>
+      <h3>「家族には言わないで」と言われた日</h3>
+      <p>気持ちは受け止める。でも内緒の約束はしない。転んだことや薬の飲み忘れなど、安全に関わることは記録して事業所へ伝える。その線引きの話です。</p>
+      <a class="go" href="https://x.com/helper_note/status/2130197845802426478" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-cat="身体介護" data-text="トイレ介助 寒さ 便座 血圧 ヒートショック 冬">
+      <div class="meta"><span class="tag">身体介護</span><time>2026年12月7日</time></div>
+      <h3>冬のトイレ介助、寒さは便座から</h3>
+      <p>暖かい居間から寒いトイレへの移動は、血圧が大きく動く場面です。行く前にトイレを暖める、便座の冷たさを確認して声をかける、終わったらゆっくり立ってもらう。</p>
+      <a class="go" href="https://x.com/helper_note/status/2129877808130523448" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-cat="家事援助" data-text="洗剤 塩素系 酸性 混ぜる 塩素ガス 掃除">
+      <div class="meta"><span class="tag">家事援助</span><time>2026年12月6日</time></div>
+      <h3>掃除の洗剤は、今日は1種類だけ</h3>
+      <p>塩素系と酸性タイプが混ざると、有毒な塩素ガスが出ます。表示を確かめる、使った後は水を流す、別の洗剤は別の日に分ける。命に関わる基本です。</p>
+      <a class="go" href="https://x.com/helper_note/status/2129477726092570837" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="給与明細 確かめる 3つ 最低賃金 給料">
+      <div class="meta"><time>2026年12月5日</time></div>
+      <h3>給与明細で確かめるのは、まずこの3つ</h3>
+      <a class="go" href="https://x.com/helper_note/status/2128995226622779587" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="冬のかゆみ お風呂上がり 保湿 note まとめ 乾燥">
+      <div class="meta"><time>2026年12月2日</time></div>
+      <h3>冬のかゆみは、お風呂上がりの保湿で防ぐ（noteまとめ）</h3>
+      <a class="go" href="https://x.com/helper_note/status/2128068148285018580" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-cat="身体介護" data-text="かゆみ 保湿 お風呂上がり 乾燥 冬 皮膚">
+      <div class="meta"><span class="tag">身体介護</span><time>2026年12月2日</time></div>
+      <h3>冬のかゆみと、お風呂上がりの保湿</h3>
+      <p>ぬるめのお湯で泡で優しく洗い、お風呂上がりに保湿を。赤みやかき傷は記録して事業所へ伝えます。noteに詳しい記事もあります。</p>
+      <a class="go" href="https://x.com/helper_note/status/2128026754241749119" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="洗濯援助の基本 note まとめ 洗濯 家事援助">
+      <div class="meta"><time>2026年12月1日</time></div>
+      <h3>洗濯援助の基本（noteまとめ）</h3>
+      <a class="go" href="https://x.com/helper_note/status/2127680545480155315" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-cat="家事援助" data-text="部屋干し 生乾き におい 洗濯 冬 除湿">
+      <div class="meta"><span class="tag">家事援助</span><time>2026年12月1日</time></div>
+      <h3>冬の部屋干しと生乾きのにおい予防</h3>
+      <p>洗ったらすぐに干す、間はこぶし1つ分あけて風を通す、扇風機で風を当てる。濡れた時間が長いほど、においの菌が増えます。</p>
+      <a class="go" href="https://x.com/helper_note/status/2127668827974742025" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-cat="役立つ情報" data-text="あかぎれ 手荒れ 保湿 手袋 冬 ヘルパー">
+      <div class="meta"><span class="tag">役立つ情報</span><time>2026年11月30日</time></div>
+      <h3>冬の手指のあかぎれ・手荒れ予防</h3>
+      <p>熱いお湯は避けて石けんはよく流す、こすらず押さえて拭いて完全に乾かす、自分のクリームで保湿する。ヘルパー自身の手を守る話です。</p>
+      <a class="go" href="https://x.com/helper_note/status/2127321927857602574" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="今日の投稿の詳しい話 note まとめ">
+      <div class="meta"><time>2026年11月28日</time></div>
+      <h3>今日の投稿の詳しい話（noteまとめ）</h3>
+      <a class="go" href="https://x.com/helper_note/status/2126610844461244627" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="テスター募集の案内 note まとめ アプリ テスター">
+      <div class="meta"><time>2026年11月27日</time></div>
+      <h3>テスター募集の案内（noteまとめ）</h3>
+      <a class="go" href="https://x.com/helper_note/status/2126176404094296086" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-cat="役立つ情報" data-text="カイロ 低温やけど 予防 冬 注意">
+      <div class="meta"><span class="tag">役立つ情報</span><time>2026年11月24日</time></div>
+      <h3>使い捨てカイロの低温やけど予防</h3>
+      <p>肌に直接当てない、同じ場所に長く当てない、圧迫しない、こたつや暖房の近くで使わない、寝るときは使わない。44℃でも3〜4時間でやけどをします。</p>
+      <a class="go" href="https://x.com/helper_note/status/2125124963351093403" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-cat="制度" data-text="カスハラ 対策 義務化 事業所 相談 記録">
+      <div class="meta"><span class="tag acc">制度の新しい動き</span><time>2026年11月25日</time></div>
+      <h3>カスハラ対策の義務化</h3>
+      <p>2026年10月1日から、利用者・家族からの行き過ぎた言動から職員を守る備えが事業所の義務に。一人で抱えず事業所に相談し、記録に残すことが大事です。</p>
+      <a class="go" href="https://x.com/helper_note/status/2125491756552896944" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="お風呂で急変があったとき note まとめ 入浴 急変">
+      <div class="meta"><time>2026年11月23日</time></div>
+      <h3>お風呂で急変があったとき（noteまとめ）</h3>
+      <a class="go" href="https://x.com/helper_note/status/2124542711424516504" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="冬の注意点10個 note まとめ 冬 注意">
+      <div class="meta"><time>2026年11月21日</time></div>
+      <h3>冬の注意点10個（noteまとめ）</h3>
+      <a class="go" href="https://x.com/helper_note/status/2124057812896792704" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="処遇改善加算の詳しい説明 note まとめ 処遇改善 加算">
+      <div class="meta"><time>2026年11月19日</time></div>
+      <h3>処遇改善加算の詳しい説明（noteまとめ）</h3>
+      <a class="go" href="https://x.com/helper_note/status/2123353199352729699" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-cat="制度" data-text="処遇改善 給料 お金 令和8年度 改定">
+      <div class="meta"><span class="tag acc">制度の新しい動き</span><time>2026年11月19日</time></div>
+      <h3>令和8年度、介護の「給料を上げるためのお金」が拡充</h3>
+      <p>2026年6月から、処遇改善の対象が介護職員から介護従事者へ広がります。大事なのは、自分の事業所の区分と配分の確かめ方です。</p>
+      <a class="go" href="https://x.com/helper_note/status/2123334073951076636" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-cat="役立つ情報" data-text="手洗い 洗い残し 指先 爪 親指 手首 感染対策">
+      <div class="meta"><span class="tag">役立つ情報</span><time>2026年11月18日</time></div>
+      <h3>冬の訪問の手洗い「洗い残しやすい4か所」</h3>
+      <p>指先・爪まわり、指の間、親指、手首。訪問から訪問へ病原体を持ち運ばないための、基本の手洗いです。携帯用アルコールも一緒に。</p>
+      <a class="go" href="https://x.com/helper_note/status/2122947442220191860" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-cat="あるある" data-text="ついでに 範囲外 頼まれごと 草むしり ペット 事業所 相談">
+      <div class="meta"><span class="tag aoi">訪問介護あるある</span><time>2026年11月17日</time></div>
+      <h3>「ついでに、これもお願い？」範囲外の頼まれごとへの対応</h3>
+      <p>草むしり、ペットの世話、大掃除、家族分の家事は、訪問介護ではできないこと。その場で引き受けず、理由を伝えて事業所・ケアマネジャーに相談します。</p>
+      <a class="go" href="https://x.com/helper_note/status/2122586110681633045" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-cat="家事援助" data-text="柔らかせんべい ソフトサラダ 買い物代行 呼び名 申し送り">
+      <div class="meta"><span class="tag aoi">家事援助・買い物代行</span><time>2026年11月15日</time></div>
+      <h3>「柔らかせんべい」の正体</h3>
+      <p>利用者さんの「その人だけの呼び名」のすれ違いと、対応を申し送りに残す大切さ。正体は亀田製菓「ソフトサラダ」でした。noteの記事にもなっています。</p>
+      <a class="go" href="https://x.com/helper_note/status/2121870728366870853" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-cat="役立つ情報" data-text="自転車 ライト 反射材 ヘルメット 夕方 点検 道交法">
+      <div class="meta"><span class="tag">役立つ情報</span><time>2026年11月14日</time></div>
+      <h3>夕方の自転車訪問、出発前の点検</h3>
+      <p>夜間のライト点灯、後部の反射器材か尾灯、ヘルメットの着用。出発前の3つの点検を、根拠の条文と一緒にまとめました。</p>
+      <a class="go" href="https://x.com/helper_note/status/2121557644863562067" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="いつもの買ってきて 買い物">
+      <div class="meta"><time>2026年11月13日</time></div>
+      <h3>「いつもの買ってきて」</h3>
+      <a class="go" href="https://x.com/helper_note/status/2121233539589165369" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-cat="制度" data-text="カスハラ 対策 事業所 方針 相談体制">
+      <div class="meta"><span class="tag acc">制度の新しい動き</span><time>2026年10月5日</time></div>
+      <h3>カスハラ対策（事業所側の備え）</h3>
+      <p>方針を明確にする、相談できる体制をつくる、起きたときに対応する、再発を防ぐ。正当な苦情はカスハラには当たりません。</p>
+      <a class="go" href="https://x.com/helper_note/status/2107081339187110364" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="外国人のケアワーカー">
+      <div class="meta"><time>2026年10月22日</time></div>
+      <h3>外国人のケアワーカー</h3>
+      <a class="go" href="https://x.com/helper_note/status/2113190531916521718" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="重度訪問介護の利用者さんの話">
+      <div class="meta"><time>2026年10月20日</time></div>
+      <h3>重度訪問介護の利用者さんの話</h3>
+      <a class="go" href="https://x.com/helper_note/status/2112508468448096753" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="訪問介護事業所の閉鎖が増えている">
+      <div class="meta"><time>2026年10月19日</time></div>
+      <h3>訪問介護事業所の閉鎖が増えている</h3>
+      <a class="go" href="https://x.com/helper_note/status/2112141678153011551" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="昨夜は一睡もできなかった 利用者が話した 介護記録 書き方 記録">
+      <div class="meta"><time>2026年10月18日</time></div>
+      <h3>『昨夜は一睡もできなかった』と利用者が話した（介護記録の書き方）</h3>
+      <a class="go" href="https://x.com/helper_note/status/2111801859833037220" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="代わりのヘルパーさんが来た日">
+      <div class="meta"><time>2026年10月17日</time></div>
+      <h3>代わりのヘルパーさんが来た日</h3>
+      <a class="go" href="https://x.com/helper_note/status/2111463608203026465" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="登録ヘルパーさんとの会話が気づきに">
+      <div class="meta"><time>2026年10月17日</time></div>
+      <h3>登録ヘルパーさんとの会話が気づきに</h3>
+      <a class="go" href="https://x.com/helper_note/status/2111406673718087783" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="柔軟剤や洗剤の香り">
+      <div class="meta"><time>2026年10月16日</time></div>
+      <h3>柔軟剤や洗剤の香り</h3>
+      <a class="go" href="https://x.com/helper_note/status/2110954412848124408" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="ケアの時間と記録は別々ではない">
+      <div class="meta"><time>2026年10月15日</time></div>
+      <h3>ケアの時間と記録は別々ではない</h3>
+      <a class="go" href="https://x.com/helper_note/status/2110661936543318113" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="役所からの封筒">
+      <div class="meta"><time>2026年10月14日</time></div>
+      <h3>役所からの封筒</h3>
+      <a class="go" href="https://x.com/helper_note/status/2110342731017105752" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="食事を半分ほど召し上がっていただけた">
+      <div class="meta"><time>2026年10月14日</time></div>
+      <h3>食事を半分ほど召し上がっていただけた</h3>
+      <a class="go" href="https://x.com/helper_note/status/2110056038007468103" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="もう来なくていいと言い出す">
+      <div class="meta"><time>2026年10月13日</time></div>
+      <h3>「もう来なくていい」と言い出す</h3>
+      <a class="go" href="https://x.com/helper_note/status/2109918002393301092" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="仕事はケアの時間だけではない">
+      <div class="meta"><time>2026年10月13日</time></div>
+      <h3>仕事はケアの時間だけではない</h3>
+      <a class="go" href="https://x.com/helper_note/status/2109840466640572667" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="犬や猫がいるお宅">
+      <div class="meta"><time>2026年10月12日</time></div>
+      <h3>犬や猫がいるお宅</h3>
+      <a class="go" href="https://x.com/helper_note/status/2109599298111332429" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="夕飯の準備を済ませたかった">
+      <div class="meta"><time>2026年10月12日</time></div>
+      <h3>夕飯の準備を済ませたかった</h3>
+      <a class="go" href="https://x.com/helper_note/status/2109504205933437270" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="〇〇さん、おはよう あいさつ">
+      <div class="meta"><time>2026年10月12日</time></div>
+      <h3>「〇〇さん、おはよう」</h3>
+      <a class="go" href="https://x.com/helper_note/status/2109300186094924166" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="仕事を始めた頃に言われた言葉">
+      <div class="meta"><time>2026年10月11日</time></div>
+      <h3>仕事を始めた頃に言われた言葉</h3>
+      <a class="go" href="https://x.com/helper_note/status/2109178441350496646" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="カメラ付きのスマートフォン">
+      <div class="meta"><time>2026年10月10日</time></div>
+      <h3>カメラ付きのスマートフォン</h3>
+      <a class="go" href="https://x.com/helper_note/status/2108900449646694663" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="訪問の直前、電話が鳴る">
+      <div class="meta"><time>2026年10月10日</time></div>
+      <h3>訪問の直前、電話が鳴る</h3>
+      <a class="go" href="https://x.com/helper_note/status/2108759398306996657" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="鍵が開かない、返事がない">
+      <div class="meta"><time>2026年10月9日</time></div>
+      <h3>鍵が開かない、返事がない</h3>
+      <a class="go" href="https://x.com/helper_note/status/2108552346221605191" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="トイレの床が濡れている">
+      <div class="meta"><time>2026年10月8日</time></div>
+      <h3>トイレの床が濡れている</h3>
+      <a class="go" href="https://x.com/helper_note/status/2108205646416077173" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="夜のトイレ介助、眠い目で歩くと危ない">
+      <div class="meta"><time>2026年10月7日</time></div>
+      <h3>夜のトイレ介助、眠い目で歩くと危ない</h3>
+      <a class="go" href="https://x.com/helper_note/status/2107811470134403559" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="体を動かすのは好きだけど">
+      <div class="meta"><time>2026年10月6日</time></div>
+      <h3>体を動かすのは好きだけど</h3>
+      <a class="go" href="https://x.com/helper_note/status/2107474830262214955" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="外からは見えにくいことがたくさん 固定">
+      <div class="meta"><time>2026年10月4日</time></div>
+      <h3>【固定】外からは見えにくいことがたくさん</h3>
+      <a class="go" href="https://x.com/helper_note/status/2106477387684925691" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="利用者さんとの会話が途切れる">
+      <div class="meta"><time>2026年10月3日</time></div>
+      <h3>利用者さんとの会話が途切れる</h3>
+      <a class="go" href="https://x.com/helper_note/status/2106354972006990047" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="登録ヘルパーは高時給に見えても収入が途切れる">
+      <div class="meta"><time>2026年10月3日</time></div>
+      <h3>登録ヘルパーは高時給に見えても収入が途切れる</h3>
+      <a class="go" href="https://x.com/helper_note/status/2106248078940401909" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="支えているのは高齢者だけではない">
+      <div class="meta"><time>2026年10月2日</time></div>
+      <h3>支えているのは高齢者だけではない</h3>
+      <a class="go" href="https://x.com/helper_note/status/2105989112532738509" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="この仕事、いいなと思う瞬間">
+      <div class="meta"><time>2026年10月1日</time></div>
+      <h3>「この仕事、いいな」と思う瞬間</h3>
+      <a class="go" href="https://x.com/helper_note/status/2105572172332941536" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="いつもと違うは大切">
+      <div class="meta"><time>2026年10月1日</time></div>
+      <h3>「いつもと違う」は大切</h3>
+      <a class="go" href="https://x.com/helper_note/status/2105554195940258041" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="時間を守ることも大切">
+      <div class="meta"><time>2026年10月1日</time></div>
+      <h3>時間を守ることも大切</h3>
+      <a class="go" href="https://x.com/helper_note/status/2105553425698304316" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="掃除は、家中どこでも、というわけではありません 掃除 範囲">
+      <div class="meta"><time>2026年10月1日</time></div>
+      <h3>掃除は、家中どこでも、というわけではありません</h3>
+      <a class="go" href="https://x.com/helper_note/status/2105547284092215469" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="初めて訪問する利用者さん。緊張しますよね 初訪問 緊張">
+      <div class="meta"><time>2026年10月1日</time></div>
+      <h3>初めて訪問する利用者さん。緊張しますよね</h3>
+      <a class="go" href="https://x.com/helper_note/status/2105546347088871840" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="新人の頃は、何をしたらいいかが分からず 新人">
+      <div class="meta"><time>2026年10月1日</time></div>
+      <h3>新人の頃は、何をしたらいいかが分からず</h3>
+      <a class="go" href="https://x.com/helper_note/status/2105544872887488825" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="生活援助は、一般的な家事代行とは違います 生活援助 家事代行">
+      <div class="meta"><time>2026年10月1日</time></div>
+      <h3>生活援助は、一般的な家事代行とは違います</h3>
+      <a class="go" href="https://x.com/helper_note/status/2105544802968502665" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="ヘルパーさん、ついでにこれもお願い ついでに 頼まれごと">
+      <div class="meta"><time>2026年10月1日</time></div>
+      <h3>ヘルパーさん、ついでにこれもお願い</h3>
+      <a class="go" href="https://x.com/helper_note/status/2105544755128250495" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="身体介護と生活援助、どちらかだけと思う方も 身体介護 生活援助">
+      <div class="meta"><time>2026年10月1日</time></div>
+      <h3>身体介護と生活援助、どちらかだけと思う方も</h3>
+      <a class="go" href="https://x.com/helper_note/status/2105544715450142772" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="訪問介護は基本的に一人で向かいます 一人 訪問">
+      <div class="meta"><time>2026年10月1日</time></div>
+      <h3>訪問介護は基本的に一人で向かいます</h3>
+      <a class="go" href="https://x.com/helper_note/status/2105543480684826917" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="訪問介護の買い物援助 買い物 援助">
+      <div class="meta"><time>2026年10月1日</time></div>
+      <h3>訪問介護の買い物援助</h3>
+      <a class="go" href="https://x.com/helper_note/status/2105543436216807741" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="訪問介護で記録はかなり大事 記録">
+      <div class="meta"><time>2026年10月1日</time></div>
+      <h3>訪問介護で記録はかなり大事</h3>
+      <a class="go" href="https://x.com/helper_note/status/2105543397364949362" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="意外と重要なのが移動時間 移動時間">
+      <div class="meta"><time>2026年10月1日</time></div>
+      <h3>意外と重要なのが移動時間</h3>
+      <a class="go" href="https://x.com/helper_note/status/2105537614313107927" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="予定にないことを頼まれた 予定外 頼まれごと">
+      <div class="meta"><time>2026年10月1日</time></div>
+      <h3>予定にないことを頼まれた</h3>
+      <a class="go" href="https://x.com/helper_note/status/2105537532683596183" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+    <article class="post" data-text="訪問介護で大切だと思うこと 大切">
+      <div class="meta"><time>2026年10月1日</time></div>
+      <h3>訪問介護で大切だと思うこと</h3>
+      <a class="go" href="https://x.com/helper_note/status/2105537461929845089" target="_blank" rel="noopener">𝕏で読む →</a>
+    </article>
+  </div>
+  <p class="empty" id="empty">当てはまる投稿が見つかりませんでした。言葉を変えるか、分野を「すべて」に戻してみてください。</p>
+</section>
+
+<section id="note" data-page="note">
+  <div class="sec-head"><img loading="lazy" decoding="async" class="mascot" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mi="i1" alt="" /><h2>note記事</h2><span class="en">NOTE</span></div>
+  <p class="lead">𝕏の投稿より一歩深く、現場の話をまとめた記事です。無料で読めるものと、有料のものがあります。</p>
+  <div class="note-list">
+    <a class="note-row" data-note href="https://note.com/helper_note/n/nb26b4d4800af" target="_blank" rel="noopener"><span class="t">朝の訪問、窓がびっしょり ― 結露を見つけたら、カビの分かれ目</span><span class="d">2026年12月16日</span><span class="price">無料</span></a>
+    <a class="note-row" data-note href="https://note.com/helper_note/n/ncaf5c136e431" target="_blank" rel="noopener"><span class="t">『2027介福試験これだけ一問一答300』</span><span class="d">2026年12月13日</span><span class="price paid">300円</span></a>
+    <a class="note-row" data-note href="https://note.com/helper_note/n/n7511c4d9e1fa" target="_blank" rel="noopener"><span class="t">「106万円を超えるから」と仕事を減らしていたパート・登録ヘルパーへ ― 勤め先の社会保険は、いま何で決まる？</span><span class="d">2026年12月10日</span><span class="price">無料</span></a>
+    <a class="note-row" data-note href="https://note.com/helper_note/n/na609f03eca58" target="_blank" rel="noopener"><span class="t">新作アプリのテスター募集</span><span class="d">2026年12月9日</span><span class="price">無料</span></a>
+    <a class="note-row" data-note href="https://note.com/helper_note/n/n66a8488a35f0" target="_blank" rel="noopener"><span class="t">最低賃金が上がったあと、給与明細で確かめる3つのこと</span><span class="d">2026年12月5日</span><span class="price">無料</span></a>
+    <a class="note-row" data-note href="https://note.com/helper_note/n/n60d06570eb5c" target="_blank" rel="noopener"><span class="t">冬のかゆみは、お風呂上がりの保湿で防ぐ ― 訪問先でできる乾燥対策</span><span class="d">2026年12月2日</span><span class="price">無料</span></a>
+    <a class="note-row" data-note href="https://note.com/helper_note/n/nc7d948af6765" target="_blank" rel="noopener"><span class="t">洗濯援助の基本</span><span class="d">2026年12月1日</span><span class="price">無料</span></a>
+    <a class="note-row" data-note href="https://note.com/helper_note/n/nc14d33fb99e3" target="_blank" rel="noopener"><span class="t">「今日はもういいわよ」と言われた日</span><span class="d">2026年11月28日</span><span class="price">無料</span></a>
+    <a class="note-row" data-note href="https://note.com/helper_note/n/n9f55d00168dd" target="_blank" rel="noopener"><span class="t">碧とあおいの介護福祉士試験・直前対策ノート</span><span class="d">2026年11月27日</span><span class="price paid">100円</span></a>
+    <a class="note-row" data-note href="https://note.com/helper_note/n/nfa3fbaa60027" target="_blank" rel="noopener"><span class="t">薄い参考書1冊だけで受かった話 ― 試験会場に「利用者オールスターズ」が降りてきた</span><span class="d">2026年11月25日</span><span class="price paid">100円</span></a>
+    <a class="note-row" data-note href="https://note.com/helper_note/n/n1fc6de2f22e6" target="_blank" rel="noopener"><span class="t">お風呂で利用者さんが急変したら｜一人の訪問でもできる心肺蘇生</span><span class="d">2026年11月23日</span><span class="price">無料</span></a>
+    <a class="note-row" data-note href="https://note.com/helper_note/n/n7de2c557c98a" target="_blank" rel="noopener"><span class="t">冬の介護で気をつけること10選</span><span class="d">2026年11月21日</span><span class="price paid">100円</span></a>
+    <a class="note-row" data-note href="https://note.com/helper_note/n/n5d09a4de7412" target="_blank" rel="noopener"><span class="t">『処遇改善』って、なに？</span><span class="d">2026年11月19日</span><span class="price">無料</span></a>
+    <a class="note-row" data-note href="https://note.com/helper_note/n/n707e2f31e2f3" target="_blank" rel="noopener"><span class="t">買い物代行で『いつものあれ』に困らないために</span><span class="d">2026年11月15日</span><span class="price paid">100円</span></a>
+  </div>
+</section>
+
+<section id="podcast" data-page="podcast">
+  <div class="sec-head"><img loading="lazy" decoding="async" class="mascot" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mi="i2" alt="" /><h2>ポッドキャスト「碧の訪問メモ」</h2><span class="en">PODCAST</span></div>
+  <p class="lead">碧が、現場で利用者さんに教わったことを話す番組です。週に1回のペースで更新していきます。</p>
+  <div class="pod">
+    <img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mi="i2" alt="ノートとペンを持って笑う碧の水彩イラスト" />
+    <div>
+      <p style="margin:0;font-weight:700;letter-spacing:.08em;font-size:.85rem">訪問ヘルパーの実務ノート｜碧の訪問メモ</p>
+      <h3>現場で教わったことを、声で届けます</h3>
+      <div class="ep">
+        <b>第1回「痛みを感じない、ということ」</b>
+        <p style="margin:6px 0 0">麻痺のある利用者さんの一言「麻痺してるから、痛みも感じないんだよ」から始まる話。痛みを感じないことの危なさと、目で見て、手で確かめて、記録に残すことの大切さを話します。</p>
+      </div>
+      <div class="quick" style="margin-top:14px">
+        <a class="btn btn-solid" href="https://tinyurl.com/mrxs38nw" target="_blank" rel="noopener">▶ 第1回を聴く</a>
+        <a class="btn btn-ghost" href="https://tinyurl.com/yrsxv9hc" target="_blank" rel="noopener">番組を購読する</a>
+      </div>
+    </div>
+  </div>
+  <div class="guide">
+    <img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mi="i2" alt="ノートを持つ碧" />
+    <p><b class="name">碧からひとこと：</b>「碧の訪問メモ」では、わたしが現場で教わったことを話しています。第1回は「痛みを感じない、ということ」。移動の合間の3分で聞ける長さです。</p>
+  </div>
+  <div class="howto">
+    <b>ポッドキャストの聴き方</b>
+    <ol>
+      <li>「第1回を聴く」を押すと、そのままブラウザで再生できます。アプリは要りません。</li>
+      <li>毎週の更新を受け取りたい方は、ポッドキャストアプリ（AntennaPod、Pocket Casts、Apple Podcastsなど）の「URLで番組を追加」に、購読用リンク <code>https://tinyurl.com/yrsxv9hc</code> を貼ってください。</li>
+      <li>追加できたら「訪問ヘルパーの実務ノート｜碧の訪問メモ」が番組一覧に出ます。新しい回が出るたびに届きます。</li>
+    </ol>
+  </div>
+</section>
+
+<section id="chars" data-page="chars">
+  <div class="sec-head"><img loading="lazy" decoding="async" class="mascot blue" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mi="i0" alt="" /><img loading="lazy" decoding="async" class="mascot" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mi="i1" alt="" style="margin-left:-26px" /><h2>あおいと碧</h2><span class="en">CHARACTERS</span></div>
+  <p class="lead">同じ訪問介護事業所で働く、同期の同僚コンビです。実務ノートの投稿や記事、スタンプは、この2人が届けています。</p>
+  <div class="chars">
+    <div class="char">
+      <img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mi="i0" alt="水色のポロシャツ姿のあおい" />
+      <div class="body">
+        <h3>あおい <span>介護福祉士</span></h3>
+        <p>水色のポロシャツと、茶髪の高めのポニーテールが目印。しっかり者の「できる介護福祉士」で、実務ノートの顔です。介護福祉士試験に合格した先輩として、碧の勉強も見ています。</p>
+      </div>
+    </div>
+    <div class="char">
+      <img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mi="i1" alt="緑のポロシャツ姿の碧" />
+      <div class="body">
+        <h3>碧（みどり） <span>ポッドキャスト担当</span></h3>
+        <p>緑のポロシャツと、黒髪を低めに束ねた姿が目印。ちょっとおっちょこちょいで道にもよく迷いますが、利用者さんの話を誰よりよく覚えている、愛されキャラです。介護福祉士試験は3回目に挑戦中。ポッドキャスト「碧の訪問メモ」で語っています。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stamps" data-page="stamps">
+  <div class="sec-head"><img loading="lazy" decoding="async" class="mascot" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mi="i4" alt="" /><h2>LINEスタンプ</h2><span class="en">LINE STAMPS</span></div>
+  <p class="lead">あおいと碧は、LINEスタンプにもなっています。いちばんのおすすめは、現場の「報連相」にそのまま使える、販売中の2セットです。その下には、2人がそろって登場する「同期コンビセット」3セットも並べました。</p>
+
+  <div class="stamp-hero">
+    <span class="flag">いちばんのおすすめ・販売中</span>
+    <h3 style="margin-top:12px">報連相スタンプ ― あおい版と碧版、2セットあります</h3>
+    <p>報告・連絡・相談。訪問介護の仕事は、事業所やサ責、ケアマネジャーとの報連相で回っています。でも訪問の合間に長い文章を打つ時間は、なかなか取れません。</p>
+    <p>「報連相スタンプ」は、あおいと碧が、現場でよく使うひと言を代わりに伝えてくれるスタンプです。「報告します」「申し送りです」「緊急連絡です」「相談です」など、報告・連絡・相談の場面文がそろっています。タップひとつで送れるので、事業所のグループLINEでのやり取りにそのまま使えます。</p>
+    <p><b>あおい版と碧版は、文言がそろっています。</b>同じ文言が2人の絵柄でそろっているので、事業所で「あおいの人」「碧の人」と使い分けても、伝わる内容は同じ。チームでそろえて使うのにも向いています。どちらも静止画40個入りで、販売中です。</p>
+    <div class="stamp-sets">
+      <div class="set-card aoi">
+        <h3>訪問ヘルパーあおいの報連相スタンプ40</h3>
+        <span class="count">静止画スタンプ 40個入り</span>
+        <div class="stamp-grid">
+          <figure><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mi="i5" alt="「報告します」と書かれたあおいのスタンプ" /><figcaption>報告します</figcaption></figure>
+          <figure><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mi="i6" alt="「申し送りです」と書かれたあおいのスタンプ" /><figcaption>申し送りです</figcaption></figure>
+          <figure><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mi="i7" alt="「緊急連絡です」と書かれたあおいのスタンプ" /><figcaption>緊急連絡です</figcaption></figure>
+          <figure><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mi="i8" alt="「相談です」と書かれたあおいのスタンプ" /><figcaption>相談です</figcaption></figure>
+        </div>
+        <p>しっかり者のあおいらしい、きちんとした報連相に。迷ったら、まずはこちらがおすすめです。</p>
+        <a class="btn btn-line" href="https://line.me/S/sticker/38423040" target="_blank" rel="noopener">あおい版の販売ページへ →</a>
+      </div>
+      <div class="set-card midori">
+        <h3>訪問ヘルパー碧の報連相スタンプ40</h3>
+        <span class="count">静止画スタンプ 40個入り</span>
+        <div class="stamp-grid">
+          <figure><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mi="i9" alt="「報告します！」と書かれた碧のスタンプ" /><figcaption>報告します！</figcaption></figure>
+          <figure><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mi="i10" alt="「申し送りです」と書かれた碧のスタンプ" /><figcaption>申し送りです</figcaption></figure>
+          <figure><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mi="i11" alt="「緊急連絡です」と書かれた碧のスタンプ" /><figcaption>緊急連絡です</figcaption></figure>
+          <figure><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mi="i12" alt="「相談です」と書かれた碧のスタンプ" /><figcaption>相談です</figcaption></figure>
+        </div>
+        <div class="stamp-grid" style="grid-template-columns:repeat(4,1fr)">
+          <figure><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mi="i13" alt="自転車のそばで「迷いました…」と書かれた碧のスタンプ" /><figcaption>迷いました…</figcaption></figure>
+        </div>
+        <p>文言はあおい版とそろっています。碧らしい「迷いました…」のような場面も入った、元気な報連相に。</p>
+        <a class="btn btn-line" href="https://line.me/S/sticker/38423090" target="_blank" rel="noopener">碧版の販売ページへ →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="duo-head">
+    <h3>あおいと碧の同期コンビセット（2人セット）</h3>
+    <p>あおいと碧が2人そろって登場するセットです。できるあおいと、おっちょこちょいな碧。同期コンビの掛け合いが、そのままスタンプになりました。3セットとも販売中です。</p>
+  </div>
+  <div class="duo-sets">
+    <div class="set-card">
+      <h3>あおいと碧の場面スタンプ</h3>
+      <span class="count">静止画スタンプ 40個入り</span>
+      <p class="price-line">¥190〜</p>
+      <div class="stamp-grid">
+        <figure><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mi="i14" alt="自転車に乗るあおいと碧の「行ってきます」スタンプ" /><figcaption>行ってきます</figcaption></figure>
+        <figure><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mi="i15" alt="「いただきます」と書かれたあおいと碧のスタンプ" /><figcaption>いただきます</figcaption></figure>
+        <figure><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mi="i16" alt="「碧、がんばれ！」と書かれたあおいと碧のスタンプ" /><figcaption>碧、がんばれ！</figcaption></figure>
+        <figure><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mi="i17" alt="「ファイト！」と書かれたあおいと碧のスタンプ" /><figcaption>ファイト！</figcaption></figure>
+      </div>
+      <figure style="margin:0 0 12px;text-align:center"><img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mi="i18" alt="文字なしで並んで笑うあおいと碧のスタンプ" style="width:150px;margin:0 auto;background:var(--bg-soft);border-radius:12px;padding:4px" /><figcaption style="font-size:.75rem;font-weight:700;margin-top:3px">文字なし・2人で笑顔</figcaption></figure>
+      <p>同期2人の場面スタンプ、40ポーズ。できるあおいと、おっちょこちょいな碧の毎日がそろっています。文字のない、顔だけのスタンプも入っているので、場面に合わせて使い分けられます。</p>
+      <a class="btn btn-line" href="https://line.me/S/sticker/38416103" target="_blank" rel="noopener">販売ページへ →</a>
+    </div>
+    <div class="set-card">
+      <h3>あおいと碧の動く日常スタンプ24</h3>
+      <span class="count">アニメーションスタンプ 24個入り</span>
+      <p class="price-line">¥250〜</p>
+      <img loading="lazy" decoding="async" class="duo-main-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mi="i19" alt="私服姿で並ぶあおいと碧のイラスト" />
+      <p>同期コンビの動く日常スタンプです。「おはよう！」から「おやすみ〜」まで、私服の2人の毎日が動きます。あいさつや返事を、動きつきで楽しく送れます。</p>
+      <a class="btn btn-line" href="https://line.me/S/sticker/38422051" target="_blank" rel="noopener">販売ページへ →</a>
+    </div>
+    <div class="set-card">
+      <h3>あおいと碧の動く報連相スタンプ24</h3>
+      <span class="count">アニメーションスタンプ 24個入り</span>
+      <p class="price-line">¥250〜</p>
+      <p>2人で登場する報連相スタンプです。報告・連絡・相談のひと言を、同期コンビが動きつきで伝えてくれます。上の静止画の報連相スタンプと合わせて、事業所のグループLINEでも使い分けられます。</p>
+      <a class="btn btn-line" href="https://line.me/S/sticker/38421977" target="_blank" rel="noopener">販売ページへ →</a>
+    </div>
+    <div class="set-card">
+      <h3>あおいと碧の場面スタンプ（1人ずつのセット）</h3>
+      <span class="count">あおい版／碧版</span>
+      <p>訪問先での場面を切り取った、1人ずつのスタンプです。あおいのしっかり者ぶりと、碧のおっちょこちょいな場面が、それぞれ楽しめます。</p>
+      <a href="https://line.me/S/shop/sticker/author/6851260/new?lang=ja&utm_source=gnsh_staut" target="_blank" rel="noopener">スタンプ一覧で見る →</a>
+    </div>
+  </div>
+  <p class="upcoming"><b>発売予定：</b>「あおいと碧の四季と毎日」は、2027年1月13日発売予定です。</p>
+  <div class="guide">
+    <img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mi="i4" alt="手を振る碧" />
+    <p><b class="name">碧からひとこと：</b>「報告します！」は、わたしのスタンプがいちばん元気に言えます。あおい版と文言がそろっているから、事業所のみんなで使うと、誰の連絡かも絵で分かって便利ですよ。</p>
+  </div>
+</section>
+
+<section id="apps" data-page="apps">
+  <div class="sec-head"><img loading="lazy" decoding="async" class="mascot" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mi="i1" alt="" /><h2>介護に役立つアプリ紹介</h2><span class="en">APPS</span></div>
+  <p class="lead">介護の現場から生まれたアプリです。どれもGoogle Playのクローズドテストでテスターを募集中です。現場の困りごとから作った道具なので、使ってみた感想や「ここが使いにくい」という声が、次の改善にそのまま役立ちます。</p>
+  <div class="app-feature">
+    <span class="flag">いちばんの主力アプリ ・ Google Play クローズドテスト中 ・ テスター募集中</span>
+    <h3>声で楽々メモ帳 light</h3>
+    <p>声でメモが取れるアプリです。手が離せない訪問の合間や、移動の途中でも、思いついたことを声でそのまま残せます。記録や申し送りの下書きを、手で打たずに残したい場面で役立つ、いちばんの主力アプリです。</p>
+    <p>Google Playのクローズドテストで公開中です。紹介ページから内容を確認できます。</p>
+    <a class="btn btn-solid" href="https://play.google.com/apps/testing/jp.koeraku.memo.light" target="_blank" rel="noopener">「声で楽々メモ帳 light」の紹介ページへ →</a>
+  </div>
+  <div class="apps-grid">
+    <div class="app-card">
+      <span class="app-badge">テスター募集中</span>
+      <h3>申し送りの3行カード</h3>
+      <p>申し送りを3行でまとめるアプリです。訪問の合間の短い時間でも、大事なことを短く、漏れなく残せるようにしました。</p>
+    </div>
+    <div class="app-card">
+      <span class="app-badge">テスター募集中</span>
+      <h3>そら支度</h3>
+      <p>天気に合わせて服装を提案するアプリです。雨や雪、寒い日の訪問の支度に迷わないための道具です。</p>
+    </div>
+    <div class="app-card">
+      <span class="app-badge">テスター募集中</span>
+      <h3>止めた場所メモ</h3>
+      <p>自転車や車を止めた場所を記録するアプリです。訪問先で「どこに止めたっけ？」と探す時間をなくします。</p>
+    </div>
+    <div class="app-card">
+      <span class="app-badge">テスター募集中</span>
+      <h3>明日のゴミ</h3>
+      <p>ゴミの収集日を教えてくれるアプリです。利用者さんの暮らしの支度や、自分の家のゴミ出しを忘れないために。</p>
+    </div>
+  </div>
+  <div class="apps-links">
+    <a class="btn btn-solid" href="https://kogechairo999.github.io/studio-taiju/tester-guide.html" target="_blank" rel="noopener">テスター募集の案内を見る →</a>
+    <a class="btn btn-ghost" href="https://note.com/helper_note/n/na609f03eca58" target="_blank" rel="noopener">紹介記事をnoteで読む →</a>
+  </div>
+  <div class="guide">
+    <img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mi="i0" alt="あおい" />
+    <p><b class="name">あおいからひとこと：</b>どのアプリも、現場で「あったら助かるのに」と思ったことから生まれました。まずは主力の「声で楽々メモ帳 light」から試してみてください。テスターの参加方法は上の案内ページにまとまっています。</p>
+  </div>
+</section>
+
+<section id="affiliate" data-page="tools">
+  <div class="sec-head"><img loading="lazy" decoding="async" class="mascot blue" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mi="i0" alt="" /><h2>現場で役立つ、おすすめの道具</h2><span class="en">RECOMMENDED</span></div>
+  <p class="lead">ここでは、訪問介護の現場で実際に役立つ道具を紹介していきます。</p>
+  <div class="policy">
+    <p><b>紹介の約束：</b>ここで紹介するのは、現場で実際に使って「これは助かった」と思えたものだけにします。購入ページへのリンクには広告（アフィリエイト）を含みます。その場合は、リンクのそばに分かるように書きます。使っていないものを、使ったように紹介することはしません。</p>
+  </div>
+  <p class="lead" style="margin-top:14px">価格は各商品のリンク先（Amazonの商品ページ）で確認してください。各商品名の下のリンクはAmazonの商品ページへの広告リンクです。</p>
+
+  <h3 class="prod-sub">手を守る道具</h3>
+  <p class="lead" style="margin-bottom:0">手洗いと消毒の回数が多いヘルパーの手は、冬に限らず荒れがちです。あかぎれ予防の投稿でも紹介した「よく流す・押さえて拭く・保湿する」を助ける道具です。</p>
+  <div class="prod-grid">
+    <div class="prod">
+      <h3>ユースキン製薬「ユースキン 30gチューブ」</h3>
+      <p>ハンドクリームと言ったら、ユースキン一択。ポケットに入れやすい細身の30gチューブで、持ち歩き用の手の保湿に。指定医薬部外品です。手の保湿用で、手指消毒の代わりにはなりません。消毒はこれまでどおり行ってください。</p>
+      <a class="go" href="https://www.amazon.co.jp/dp/B0CGTH7R2G?tag=helpernote-22" target="_blank" rel="noopener sponsored">Amazonで価格を見る →</a>
+      <span class="ad-note">※広告リンクです</span>
+    </div>
+    <div class="prod">
+      <h3>エステー モデルローブ No.991 ニトリル使いきり手袋（粉なし、ブルーM、100枚）</h3>
+      <p>訪問先での介助に使う、使いきりのニトリル手袋です。事業所で指定の手袋がある場合はそちらを優先し、サイズは自分の手に合うものを選んでください。</p>
+      <a class="go" href="https://www.amazon.co.jp/dp/B00QRLED7M?tag=helpernote-22" target="_blank" rel="noopener sponsored">Amazonで価格を見る →</a>
+      <span class="ad-note">※広告リンクです</span>
+    </div>
+  </div>
+
+  <h3 class="prod-sub">入浴介助の道具</h3>
+  <p class="lead" style="margin-bottom:0">水しぶきのかかりやすい入浴介助で使う、撥水の服です。丈の違いで選べるように、短めとひざ丈のタイプを並べました。</p>
+  <div class="prod-grid">
+    <div class="prod">
+      <h3>PROFeeling 撥水ハーフパンツ PP331（男女兼用）</h3>
+      <p>水をはじくポリエステルのメッシュニットを使った、入浴介助用のハーフパンツ。短めの丈で、足を動かしやすい作りです。</p>
+      <a class="go" href="https://www.amazon.co.jp/dp/B0CV98Q1MV/ref=cm_sw_r_as_gl_apa_gl_i_7GJDKDNG1GH81C9EVFEK?linkCode=ml1&tag=helpernote-22&linkId=21d86fb0fc99bebbf5f26739bb578acd" target="_blank" rel="noopener sponsored">Amazonで価格を見る →</a>
+      <span class="ad-note">※広告リンクです</span>
+    </div>
+    <div class="prod">
+      <h3>PROFeeling 撥水Tシャツ PT331（男女兼用）</h3>
+      <p>撥水メッシュニットを使った男女兼用の半袖Tシャツ。水しぶきのかかりやすい入浴介助向けで、通気性にも配慮しています。</p>
+      <a class="go" href="https://www.amazon.co.jp/dp/B0CV9KR8F6/ref=cm_sw_r_as_gl_apa_gl_i_HXK352K8X7Z5P67RMJDQ?linkCode=ml1&tag=helpernote-22&linkId=21215e4bbdbd3e68eb63a18c633e9de8" target="_blank" rel="noopener sponsored">Amazonで価格を見る →</a>
+      <span class="ad-note">※広告リンクです</span>
+    </div>
+    <div class="prod">
+      <h3>KIRAKU 入浴介助用パンツ CR515（男女兼用）</h3>
+      <p>少し長めのひざ丈タイプで、撥水性と通気性のある柔らかなニット素材。短めの丈より、ひざまわりを覆いたいときの選択肢です。</p>
+      <a class="go" href="https://www.amazon.co.jp/dp/B079L16GD2/ref=cm_sw_r_as_gl_apa_gl_i_0474MNNZQGP0CH8H6YZR?linkCode=ml1&tag=helpernote-22&linkId=800a8e1f32a0a7cda7fea8fa27710915" target="_blank" rel="noopener sponsored">Amazonで価格を見る →</a>
+      <span class="ad-note">※広告リンクです</span>
+    </div>
+  </div>
+
+  <h3 class="prod-sub">自転車訪問の安全グッズ</h3>
+  <p class="lead" style="margin-bottom:0">ライト、ヘルメット、雨の日の備え。夕方の訪問の点検の投稿で扱った、出発前に確かめたい道具です。</p>
+  <div class="prod-grid">
+    <div class="prod">
+      <h3>OGK KABUTO CANVAS-URBAN MG（マットブラック、M/L）</h3>
+      <p>街乗り向けの自転車用ヘルメットです。色や形より、まずサイズとフィット感を優先してください。頭に合わないものは、転んだときに守ってくれません。</p>
+      <a class="go" href="https://www.amazon.co.jp/dp/B0B1Z91DZW?tag=helpernote-22" target="_blank" rel="noopener sponsored">Amazonで価格を見る →</a>
+      <span class="ad-note">※広告リンクです</span>
+    </div>
+    <div class="prod">
+      <h3>キャットアイ URBAN（HL-EL145）</h3>
+      <p>自転車の前照灯の候補です。夜間は点滅ではなく点灯で使うのが基本です。出発前に、電池と取り付けのゆるみも確かめてください。</p>
+      <a class="go" href="https://www.amazon.co.jp/dp/B07HFP29K7?tag=helpernote-22" target="_blank" rel="noopener sponsored">Amazonで価格を見る →</a>
+      <span class="ad-note">※広告リンクです</span>
+    </div>
+    <div class="prod">
+      <h3>KELTRAS バックインレインスーツ 7592（上下）</h3>
+      <p>訪問バッグを背負ったまま羽織れるタイプのレインスーツです。背負った状態で着られるかどうかが肝心なので、購入前にサイズ表をよく確認してください。</p>
+      <a class="go" href="https://www.amazon.co.jp/dp/B0GFW1KHZD?tag=helpernote-22" target="_blank" rel="noopener sponsored">Amazonで価格を見る →</a>
+      <span class="ad-note">※広告リンクです</span>
+    </div>
+    <div class="prod">
+      <h3>BURTLE バートル 防水防寒パンツ 7612（ユニセックス・秋冬用）</h3>
+      <p>雨や冷えが気になる日の訪問移動に。耐久撥水の表地と縫い目のシームテープで水の侵入を抑える、秋冬用の防水防寒パンツです。耐水圧10,000mm・透湿性8,000g/m²/24時間の生地で、中綿と保温裏地を備えています。</p>
+      <a class="go" href="https://www.amazon.co.jp/dp/B07W4HB6X1/ref=cm_sw_r_as_gl_apa_gl_i_206P4RY6B6W1V1S4KPWX?linkCode=ml1&tag=helpernote-22&linkId=e371350a826edd445230c885a6e2003b" target="_blank" rel="noopener sponsored">Amazonで価格を見る →</a>
+      <span class="ad-note">※広告リンクです</span>
+    </div>
+    <div class="prod">
+      <h3>キャットアイ「ホイールリフレクター RR-550N-WUW」クリア</h3>
+      <p>ホイールのスポークに付ける、JIS規格適合の広角反射板です。側面から見つけてもらいやすくするための補助で、前照灯や尾灯の代わりにはなりません。取り付け前に、お使いの自転車に付けられるか、適合を確かめてください。</p>
+      <a class="go" href="https://www.amazon.co.jp/dp/B01M6C0B2K?tag=helpernote-22" target="_blank" rel="noopener sponsored">Amazonで価格を見る →</a>
+      <span class="ad-note">※広告リンクです</span>
+    </div>
+    <div class="prod">
+      <h3>キャプテンスタッグ 自転車サドルカバー「めくりなせや」Y-7829（ブラック）</h3>
+      <p>シティサイクル向けの防水サドルカバー。座る前に表面をめくれるタイプで、対応サドルは幅29〜35cm、長さ29〜34cmです。</p>
+      <a class="go" href="https://link.amazon/B08kHFLef" target="_blank" rel="noopener sponsored">Amazonで価格を見る →</a>
+      <span class="ad-note">※広告リンクです</span>
+    </div>
+    <div class="prod">
+      <h3>ROCKBROS 自転車用スマホホルダー</h3>
+      <p>片手でロックできて360度回転する、自転車のハンドル用スマホホルダー。4.5〜7.2インチのスマホに対応し、ハンドル径は約20〜30mmまで。訪問先の地図の確認に使えます。</p>
+      <a class="go" href="https://www.amazon.co.jp/dp/B0C5WTVX52/ref=cm_sw_r_as_gl_apa_gl_i_52WRRA5BQT5BXG6FYKZY?linkCode=ml1&tag=helpernote-22&linkId=61cfa853818e49d48d8a0b92ef3ab29b" target="_blank" rel="noopener sponsored">Amazonで価格を見る →</a>
+      <span class="ad-note">※広告リンクです</span>
+    </div>
+    <div class="prod">
+      <h3>COVERS LOVERS 自転車ハンドルカバー（オールシーズン・ネイビー W43210C）</h3>
+      <p>防水・防寒の自転車用ハンドルカバー。インナーが取り外せて季節に合わせて調整でき、電動アシストの表示が見える透明窓つきです。</p>
+      <a class="go" href="https://www.amazon.co.jp/dp/B0F4QLBNP1/ref=cm_sw_r_as_gl_apa_gl_i_NWH1DTJN14PAP50HNXAM?linkCode=ml1&tag=helpernote-22&linkId=199b8eaa8b1457938c8e6bb160a0f5ba" target="_blank" rel="noopener sponsored">Amazonで価格を見る →</a>
+      <span class="ad-note">※広告リンクです</span>
+    </div>
+    <div class="prod">
+      <h3>PALAME ネックウォーマー</h3>
+      <p>撥水・防風仕様の表地に、中綿と裏ボアを組み合わせた首元用の防寒具。前開きのボタン付きで、頭からかぶらずに着け外しできます。</p>
+      <a class="go" href="https://www.amazon.co.jp/dp/B0HK3SJHK1/ref=cm_sw_r_as_gl_apa_gl_i_dl_MV8AJB0NY046BSG8QQQN?linkCode=ml1&tag=helpernote-22&linkId=34f910b35f748041910abe5240622f23" target="_blank" rel="noopener sponsored">Amazonで価格を見る →</a>
+      <span class="ad-note">※広告リンクです</span>
+    </div>
+    <div class="prod">
+      <h3>HORADON 防寒手袋（2指出し・スマホ対応）</h3>
+      <p>裏起毛と撥水加工のあるサイクリング用手袋。親指と人差し指を出せるので、手袋を脱がずにスマホや地図を操作できます。</p>
+      <a class="go" href="https://www.amazon.co.jp/dp/B0FMDS2KT7/ref=cm_sw_r_as_gl_apa_gl_i_dl_SV48DV3SYCB933M29VBS?linkCode=ml1&tag=helpernote-22&linkId=d5916d73078c4453be4a33a457ba4a92" target="_blank" rel="noopener sponsored">Amazonで価格を見る →</a>
+      <span class="ad-note">※広告リンクです</span>
+    </div>
+    <div class="prod">
+      <h3>桐灰カイロ くつ下用 貼るつま先 黒（15足分×2個）</h3>
+      <p>靴下のつま先に貼るタイプのカイロ。持続は約8時間で、冬の自転車移動や、冷えるお宅への訪問に。肌に直接貼らず、靴下の上から使います。</p>
+      <a class="go" href="https://www.amazon.co.jp/dp/B0CHDVR4T6/ref=cm_sw_r_as_gl_apa_gl_i_HZ71JVN318XYCM8E3EKG?linkCode=ml1&tag=helpernote-22&linkId=fd5e0a8431c252097d462010bfabd461" target="_blank" rel="noopener sponsored">Amazonで価格を見る →</a>
+      <span class="ad-note">※広告リンクです</span>
+    </div>
+    <div class="prod">
+      <h3>SOFT99 メガネのくもり止め 濃密ジェル 耐久タイプ</h3>
+      <p>マスクを着けたときなどのメガネのくもりを抑える、レンズ用の中性ジェルです。レンズの両面に少量を塗り広げて仕上げるタイプで、塗布後に乾燥を待つ必要はありません。実際に使っている感想は「最強の曇り止め。雨に弱いのが弱点」です。</p>
+      <a class="go" href="https://www.amazon.co.jp/dp/B00MWJ25XC/ref=cm_sw_r_as_gl_apa_gl_i_5F0NTR90TXEHAM5PNJQP?linkCode=ml1&tag=helpernote-22&linkId=92b83eefb166a3dd7387fd028e3cbaa7" target="_blank" rel="noopener sponsored">Amazonで価格を見る →</a>
+      <span class="ad-note">※広告リンクです</span>
+    </div>
+    <div class="prod">
+      <h3>ソフト99 くり返し使えるメガネのくもり止めクロス（3枚）</h3>
+      <p>拭くだけでメガネのくもりを抑える、くり返し使えるクロス。1枚で約25回、3枚で約75回使えるのがメーカーの目安です。液体を使わないので、ポーチに入れて持ち歩けます。</p>
+      <a class="go" href="https://www.amazon.co.jp/dp/B00H8MXG6S/ref=cm_sw_r_as_gl_apa_gl_i_1XKTZ0Q7Z9XKP95GWRTK?linkCode=ml1&tag=helpernote-22&linkId=142025ba691147df5801d7e21112e6db" target="_blank" rel="noopener sponsored">Amazonで価格を見る →</a>
+      <span class="ad-note">※広告リンクです</span>
+    </div>
+  </div>
+
+  <h3 class="prod-sub">記録の道具</h3>
+  <p class="lead" style="margin-bottom:0">記録に割ける時間は、せいぜい5分。その5分を助けるメモと記録の道具です。</p>
+  <div class="prod-grid">
+    <div class="prod">
+      <h3>コクヨ 測量野帳 スケッチ セ-Y3</h3>
+      <p>硬い表紙の手帳なので、机がない場所でも立ったままメモが取れます。訪問の合間の走り書きに向いています。</p>
+      <a class="go" href="https://www.amazon.co.jp/dp/B003AWF578?tag=helpernote-22" target="_blank" rel="noopener sponsored">Amazonで価格を見る →</a>
+      <span class="ad-note">※広告リンクです</span>
+    </div>
+    <div class="prod">
+      <h3>三菱鉛筆 ジェットストリーム スタンダード 0.5mm 黒</h3>
+      <p>なめらかに書けるボールペンです。短い時間でサッと書く記録には、書き味のよさがそのまま助けになります。</p>
+      <a class="go" href="https://www.amazon.co.jp/dp/B002U0QWP0?tag=helpernote-22" target="_blank" rel="noopener sponsored">Amazonで価格を見る →</a>
+      <span class="ad-note">※広告リンクです</span>
+    </div>
+    <div class="prod">
+      <h3>エレコム スマホ用防水ケース P-WPSW26ARR</h3>
+      <p>雨天の移動中に、スマートフォンを濡らさずしまうための防水ケースです。自分の端末が入るか、収納寸法を先に確認してください。走行中の操作はしないでください。</p>
+      <a class="go" href="https://www.amazon.co.jp/dp/B0GVWPQ465?tag=helpernote-22" target="_blank" rel="noopener sponsored">Amazonで価格を見る →</a>
+      <span class="ad-note">※広告リンクです</span>
+    </div>
+    <div class="prod">
+      <h3>ALLVD ナースポーチ／仕事用ウエストポーチ（ブラック、25×18cm）</h3>
+      <p>メモやペン、スマホなどの小物を腰にまとめて持てるウエストポーチです。サイズの異なる10ポケットがあり、腰ベルトは調整できます。素材はオックスフォード布で、背面にはPVCコーティングが施されています。一定の防水性はありますが、完全防水ではありません（長時間、大量の水に浸さないでください）。</p>
+      <a class="go" href="https://www.amazon.co.jp/dp/B0FJ8DLJRX?tag=helpernote-22" target="_blank" rel="noopener sponsored">Amazonで価格を見る →</a>
+      <span class="ad-note">※広告リンクです</span>
+    </div>
+    <div class="prod">
+      <h3>Trend Marche 携帯スリッパ（折りたたみ・メンズ黒）</h3>
+      <p>折りたたんでポーチに収納できる携帯スリッパ。丸洗いできます。サイズは約22〜25cmです。</p>
+      <a class="go" href="https://www.amazon.co.jp/dp/B084FWY28Z/ref=cm_sw_r_as_gl_apa_gl_i_Z5J7NJGPK3R99H53BXSD?linkCode=ml1&tag=helpernote-22&linkId=f2e5e9950274c950883ebe1ddc947e90" target="_blank" rel="noopener sponsored">Amazonで価格を見る →</a>
+      <span class="ad-note">※広告リンクです</span>
+    </div>
+    <div class="prod">
+      <h3>MOTTERU 準固体モバイルバッテリー 20,000mAh（MEC-MBSS20003-AM アーモンドミルク）</h3>
+      <p>容量20,000mAh、USB-C PD最大45Wの急速充電対応。USB-Cケーブル一体型で、別にケーブルを持たずに給電できます。</p>
+      <a class="go" href="https://www.amazon.co.jp/dp/B0HMG2JZNH/ref=cm_sw_r_as_gl_apa_gl_i_5F36NQHW4VAF01QJ6WR6?linkCode=ml1&tag=helpernote-22&linkId=736fafbd58d8961ed641c2a7403379b5" target="_blank" rel="noopener sponsored">Amazonで価格を見る →</a>
+      <span class="ad-note">※広告リンクです</span>
+    </div>
+  </div>
+
+  <h3 class="prod-sub">介護福祉士試験の本</h3>
+  <div class="prod-grid">
+    <div class="prod">
+      <h3>馬淵敦士 著『改訂版 ゼロからスタート！ 馬淵敦士の介護福祉士1冊目の教科書』（KADOKAWA、紙の単行本）</h3>
+      <p>実務ノートの中の人が、介護福祉士試験のときに実際に読んだ参考書です。noteの記事でも紹介しています。Amazonでは中古やKindle版もあります。</p>
+      <a class="go" href="https://www.amazon.co.jp/dp/4046066806?tag=helpernote-22" target="_blank" rel="noopener sponsored">Amazonで価格を見る →</a>
+      <span class="ad-note">※広告リンクです</span>
+    </div>
+  </div>
+
+  <div class="corner-notes">
+    <b>買う前に、ひとこと</b>
+    <ul>
+      <li>手元の道具で間に合う人は、買い足さなくて大丈夫です。</li>
+      <li>利用者さんの情報は、事業所で決められた記録の手順に従ってください。</li>
+    </ul>
+  </div>
+  <p class="lead" style="margin-top:18px">いま買えるものは、<a href="#/note">noteの有料記事</a>と<a href="#/stamps">LINEスタンプ</a>です。どちらも、実務ノートの活動を続ける支えになります。</p>
+</section>
+<section id="weather-goods" data-page="tools">
+  <div class="sec-head"><img loading="lazy" decoding="async" class="mascot blue" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mi="i0" alt="" /><h2>雨の日や雪の日の便利グッズ</h2><span class="en">RAIN &amp; SNOW</span></div>
+  <p class="lead">アプリ「そら支度」で実際に使っている、雨の日・雪の日の提案（サジェスト）をまとめたコーナーです。自転車で訪問するヘルパーの場面に寄せて紹介します。雨の日は傘より両手が空く備えが安全で、雪の日は足元がいちばん大事です。</p>
+
+  <h3 class="goods-sub">雨の日のグッズ（8つ）</h3>
+  <p class="lead" style="margin-bottom:0">「そら支度」は、その日の残りの時間の予報を見て、雨の備えが要るかどうかを判断しています。夕方だけ雨なら折りたたみ傘、寒い雨なら防水手袋というように、場面で出すものを変えています。</p>
+  <div class="goods-grid">
+    <div class="good">
+      <h3><span class="when">通常の雨の日</span>傘</h3>
+      <p>雨の予報の日は、傘を忘れずに。強風の日は傘が壊れることがあるので、無理に差さないでください。使った後は陰干しして乾かしてからしまうと、錆の原因になりにくいです。</p>
+    </div>
+    <div class="good">
+      <h3><span class="when">自転車で移動する雨の日</span>レインウェア（上下）</h3>
+      <p>自転車では移動中に傘はさせません。両手が空くレインウェアが安全です。上下セパレートタイプは、自転車でもバタつきにくく動きやすいです。詳しい選び方は下の「レインウェア選びの要点」にまとめました。</p>
+    </div>
+    <div class="good">
+      <h3><span class="when">レインウェアの日も外さない</span>ネックウォーマー</h3>
+      <p>着けるときは、下端をレインウェアの襟の内側に入れ込んでください。内側に入れないと、雨水が伝って服の中に浸水します。防風・撥水（防水フィルム）のタイプがおすすめで、前開きタイプは片手で素早く着脱できます。口元まで覆えて通気のよいものはメガネが曇りにくく、薄手から中厚手が襟やフードと干渉しにくいです。洗い替えを2枚用意して、予備をバッグに入れておくと安心です。</p>
+    </div>
+    <div class="good">
+      <h3><span class="when">雨の日の足元</span>靴と、濡れた靴の乾かし方</h3>
+      <p>雨の日は、脱ぎ履きしやすく滑りにくいレインスニーカーや防水シューズがおすすめです（品目は「防水のスニーカーか滑りにくい靴」）。濡れた靴は、帰ったら乾いた布で水気を吸い取り、新聞紙などを詰めて風通しのよい日陰で乾かしてください。ドライヤーなどの熱で一気に乾かすと、素材が傷むことがあります。</p>
+    </div>
+    <div class="good">
+      <h3><span class="when">寒い雨の日（最低気温10℃未満）・自転車</span>防水手袋</h3>
+      <p>寒い雨の日は手がかじかみます。防水手袋もあると安心です。濡れたまま長時間置くと傷みやすいので、帰ったら形を整えて陰干ししてください。ストーブやドライヤーの熱で乾かすと生地が傷むことがあります。</p>
+    </div>
+    <div class="good">
+      <h3><span class="when">夕方・夜にだけ雨が降る日</span>折りたたみ傘</h3>
+      <p>夕方から雨の予報の日は、折りたたみ傘を持っていくと安心です。バッグに入れっぱなしにできる、軽くて小さいものが便利です。濡れた傘をしまうときは、水気を切ってカバーや袋に入れるとバッグの中が濡れません。帰宅したら広げて陰干しし、乾かしてから収納すると錆の原因になりにくいです。</p>
+    </div>
+    <div class="good">
+      <h3><span class="when">一日中雨・ひどい雨の日</span>靴下の替え</h3>
+      <p>一日中雨が降る日やひどい雨の日は、靴下の替えも用意しておいてください。濡れた靴下のままだと足が冷えるので、着いたら履き替えると足元が温まります。傘の日でも足元は濡れるので、レインウェアの日以外にも出す提案です。</p>
+    </div>
+    <div class="good">
+      <h3><span class="when">雨の日・メガネを使う方</span>メガネ</h3>
+      <p>雨の日はメガネが濡れて見えにくくなります。メガネ拭きなど、拭くための柔らかい布があると安心です。水滴はこすらず、軽く押さえるように拭き取ってください。</p>
+    </div>
+  </div>
+
+  <h3 class="goods-sub">雪の日のグッズ（2つ）</h3>
+  <div class="goods-grid">
+    <div class="good">
+      <h3><span class="when">雪の予報の日</span>雪の日の注意</h3>
+      <p>雪の予報です。足元に注意してください。自転車での訪問は無理をせず、時間に余裕を持って、滑りやすい場所では特にゆっくり進んでください。</p>
+    </div>
+    <div class="good">
+      <h3><span class="when">雪の日は雨用より優先</span>雪の日の靴</h3>
+      <p>雪の日は、雨の日でも靴は雨用ではなく雪用が優先されます。品目は「防水のブーツか滑りにくい靴」です。足元を守ることが、雪の日のいちばんの備えです。</p>
+    </div>
+  </div>
+
+  <h3 class="goods-sub">雨・雪の日のおすすめシューズ</h3>
+  <div class="prod-grid">
+    <div class="prod">
+      <h3>ムーンスター「サプリスト SPLT FGL105」Nブラック（レディース）</h3>
+      <p>地面から4cm・4時間の防水設計と、ガラス配合の防滑ソール。訪問先で脱ぎ履きしやすいファスナーつきです。ただし、履き口からの浸水は防げませんし、凍結した道で滑らない保証はありません。足元には十分注意してください。</p>
+      <a class="go" href="https://www.amazon.co.jp/dp/B0HHH7CZHH?tag=helpernote-22" target="_blank" rel="noopener sponsored">Amazonで価格を見る →</a>
+      <span class="ad-note">※広告リンクです</span>
+    </div>
+    <div class="prod">
+      <h3>ムーンスター「サプリスト SPLT FGM102」（メンズ）</h3>
+      <p>内側ファスナー付きで、玄関での脱ぎ履きがしやすい一足です。地面から4cmまで・4時間の防水設計と、ガラス配合の防滑ソール。ただし、履き口からの浸水は防げませんし、凍結した道で滑らないわけではありません。足元には十分注意してください。</p>
+      <a class="go" href="https://www.amazon.co.jp/dp/B0FF6HRVLN?tag=helpernote-22" target="_blank" rel="noopener sponsored">Amazonで価格を見る →</a>
+      <span class="ad-note">※広告リンクです</span>
+    </div>
+  </div>
+
+  <div class="rainwear-box">
+    <h3>レインウェア選びの要点</h3>
+    <p style="margin:0;color:var(--ink-sub);font-size:.93rem">訪問介護の移動に適したレインウェアは、耐水圧と透湿性のバランスが取れた上下セパレートタイプです。「そら支度」のレインウェアの便利情報と、その根拠資料から要点をまとめました。</p>
+    <ul>
+      <li><b>耐水圧は10,000mm以上</b>が目安です。強い雨や長時間の降雨でも、衣服まで染み込まない目安です。</li>
+      <li><b>透湿性は5,000g/m²・24h以上</b>が目安です。中の蒸れ・汗濡れを防ぎます。</li>
+      <li><b>上下セパレートタイプ</b>は、自転車でもバタつきにくく動きやすいです。</li>
+      <li>リュックを背負う人は、<b>背中にマチのあるロング丈</b>だと、背負ったまま着られます。</li>
+      <li>夜の移動には、<b>反射材つき</b>だと車から見えやすくなります。</li>
+      <li>はっ水が弱くなってきたら、洗濯と乾燥の熱ではっ水性が戻ります。使った後は陰干しして乾かしてから収納すると、長持ちします。</li>
+      <li>靴は、長靴は自転車をこぐのに適さず降りた後に滑りやすいので注意。脱ぎ履きしやすく滑りにくいレインスニーカーや防水シューズがおすすめです。</li>
+    </ul>
+  </div>
+  <div class="guide">
+    <img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mi="i1" alt="碧" />
+    <p><b class="name">碧からひとこと：</b>雨の日の自転車は、傘じゃなくてレインウェアです。ネックウォーマーの下端を襟の内側に入れるのも忘れずに。雪の日は、靴がいちばんです。</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2 style="font-size:1.2rem">訪問ヘルパーの実務ノート</h2>
+    <p>訪問介護の現場の知恵を、𝕏・note・ポッドキャストで届けています。新しい投稿は毎日𝕏で、ポッドキャストは週に1回更新です。</p>
+    <div class="links">
+      <a class="btn btn-solid" href="https://x.com/helper_note" target="_blank" rel="noopener">𝕏 @helper_note</a>
+      <a class="btn btn-ghost" href="https://note.com/helper_note" target="_blank" rel="noopener">note</a>
+      <a class="btn btn-ghost" href="https://tinyurl.com/yrsxv9hc" target="_blank" rel="noopener">ポッドキャスト購読</a>
+      <a class="btn btn-ghost" href="https://line.me/S/shop/sticker/author/6851260/new?lang=ja&utm_source=gnsh_staut" target="_blank" rel="noopener">LINEスタンプ</a>
+    </div>
+    <div class="guide" style="background:transparent;padding-left:0">
+      <img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mi="i0" alt="あおい" />
+      <p><b class="name">あおいからひとこと：</b>新しい投稿は毎日𝕏で出しています。気になるテーマがあったら、上の検索から探してみてください。申し送りに残すと、次に活かせます。</p>
+    </div>
+    <p style="margin-top:18px">このページの「おすすめの道具」には、今後、広告（アフィリエイト）リンクを含む場合があります。その場合は各リンクのそばに明記します。</p>
+    <p style="margin-top:10px;font-size:.75rem">Amazonのアソシエイトとして、訪問ヘルパーの実務ノートは適格販売により収入を得ています。</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* ---- page router ---- */
+  var pageEls = Array.prototype.slice.call(document.querySelectorAll('[data-page]'));
+  var titles = {
+    home: '訪問ヘルパーの実務ノート｜X投稿・note・ポッドキャスト・LINEスタンプまとめ',
+    chars: 'あおいと碧の紹介｜訪問ヘルパーの実務ノート',
+    archive: '𝕏投稿アーカイブ｜訪問ヘルパーの実務ノート',
+    note: 'note記事一覧｜訪問ヘルパーの実務ノート',
+    podcast: 'ポッドキャスト「碧の訪問メモ」｜訪問ヘルパーの実務ノート',
+    apps: '介護に役立つアプリ紹介｜訪問ヘルパーの実務ノート',
+    tools: 'おすすめの道具｜訪問ヘルパーの実務ノート',
+    stamps: 'LINEスタンプ紹介｜訪問ヘルパーの実務ノート'
+  };
+  var alias = { 'weather-goods': 'tools', 'affiliate': 'tools', 'index': 'home' };
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.toc a[data-route]'));
+  function currentRoute(){
+    var h = (location.hash || '').replace(/^#\/?/, '');
+    if (alias[h]) h = alias[h];
+    if (!titles[h]) h = 'home';
+    return h;
+  }
+  function route(){
+    var h = currentRoute();
+    pageEls.forEach(function(el){
+      el.style.display = (el.getAttribute('data-page') === h) ? '' : 'none';
+    });
+    navLinks.forEach(function(a){
+      if (a.getAttribute('data-route') === h) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    document.title = titles[h];
+    var root = document.documentElement;
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    root.style.scrollBehavior = prev;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+
+  /* ---- X archive search / filter ---- */
+  var q = document.getElementById('q');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var posts = Array.prototype.slice.call(document.querySelectorAll('#posts .post'));
+  var empty = document.getElementById('empty');
+  var cat = 'all';
+  function apply(){
+    var word = (q.value || '').trim();
+    var shown = 0;
+    posts.forEach(function(p){
+      var okCat = (cat === 'all' || p.getAttribute('data-cat') === cat);
+      var hay = (p.textContent + ' ' + (p.getAttribute('data-text') || ''));
+      var okWord = (!word || hay.indexOf(word) !== -1);
+      var vis = okCat && okWord;
+      p.style.display = vis ? '' : 'none';
+      if (vis) shown++;
+    });
+    empty.style.display = shown === 0 ? 'block' : 'none';
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      c.setAttribute('aria-pressed','true');
+      cat = c.getAttribute('data-cat');
+      apply();
+    });
+  });
+  q.addEventListener('input', apply);
+})();
+</script>
+<script src="imgs-1.js"></script>
+<script src="imgs-2.js"></script>
+<script src="imgs-3.js"></script>
+<script src="imgs-4.js"></script>
+<script>
+(function(){
+  function assign(){
+    if (!window.__IMGS) return;
+    document.querySelectorAll('img[data-mi]').forEach(function(im){
+      var v = window.__IMGS[im.getAttribute('data-mi')];
+      if (v && im.getAttribute('src') !== v) im.setAttribute('src', v);
+    });
+  }
+  window.__assignImgs = assign;
+  document.addEventListener('DOMContentLoaded', assign);
+  window.addEventListener('hashchange', function(){ setTimeout(assign, 0); setTimeout(assign, 300); });
+  if (window.MutationObserver) {
+    new MutationObserver(assign).observe(document.documentElement, {childList:true, subtree:true});
+  }
+})();
+</script>
+</body>
+</html>
