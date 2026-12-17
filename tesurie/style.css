@@ -1,0 +1,290 @@
+/* tesurie style.css — スマホで読みやすい縦構成 */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+  color: #1a2b33;
+  background: #f4f7f5;
+  line-height: 1.6;
+}
+a { color: #0b6e63; }
+.hidden { display: none !important; }
+
+/* ヘッダー */
+.site-header {
+  background: #0b3b4f;
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.header-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 10px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+.logo {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+.logo-en { font-size: 0.95rem; font-weight: 400; opacity: 0.85; }
+.main-nav { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+.main-nav button {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.5);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.main-nav button:hover { background: rgba(255,255,255,0.15); }
+
+/* 自己申告ベースの明記バー */
+.selfreport-bar {
+  background: #fff3cd;
+  color: #5c4a00;
+  text-align: center;
+  font-size: 0.85rem;
+  padding: 6px 10px;
+  border-bottom: 1px solid #e6d489;
+}
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 14px;
+}
+.view h2 { font-size: 1.3rem; margin: 8px 0 12px; }
+.view h3 { font-size: 1.1rem; margin: 20px 0 8px; }
+.note { font-size: 0.9rem; color: #45545c; }
+.loading { color: #66757d; }
+
+/* 手順ボックス */
+.steps-box {
+  background: #e8f4f1;
+  border: 1px solid #0b6e63;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+.steps-box h2 { font-size: 1.05rem; margin: 0 0 6px; color: #0b4f45; }
+.steps-box ol { margin: 4px 0; padding-left: 1.4em; }
+.steps-note { font-size: 0.85rem; margin: 6px 0 0; color: #0b4f45; }
+
+/* 一覧コントロール */
+.list-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.list-controls select {
+  font-size: 1rem;
+  padding: 6px;
+  border-radius: 6px;
+  border: 1px solid #b9c6cc;
+}
+.filter-chips { display: flex; gap: 6px; }
+.chip {
+  border: 1px solid #0b6e63;
+  background: #fff;
+  color: #0b6e63;
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.chip.active { background: #0b6e63; color: #fff; }
+
+/* 掲載カード */
+.listing-list { display: flex; flex-direction: column; gap: 12px; }
+.listing-card {
+  background: #fff;
+  border: 1px solid #d5dee2;
+  border-radius: 12px;
+  padding: 14px 16px;
+  cursor: pointer;
+}
+.listing-card:hover { border-color: #0b6e63; }
+.listing-card .app-name { font-size: 1.15rem; font-weight: 700; margin: 0 0 2px; }
+.listing-card .owner { font-size: 0.85rem; color: #66757d; margin: 0 0 8px; }
+.big-numbers { display: flex; gap: 18px; margin: 6px 0; }
+.big-num { text-align: left; }
+.big-num .num { font-size: 2rem; font-weight: 800; color: #0b3b4f; line-height: 1.1; }
+.big-num .unit { font-size: 1rem; font-weight: 700; color: #0b3b4f; }
+.big-num .label { display: block; font-size: 0.8rem; color: #66757d; }
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  border-radius: 999px;
+  padding: 2px 10px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+.badge.paid { background: #fde8d7; color: #8a4b00; border: 1px solid #e8b07d; }
+.badge.free { background: #e2f0e9; color: #0b5a3c; border: 1px solid #9dc9b2; }
+.badge.closed { background: #e3e6e8; color: #4a565e; border: 1px solid #b9c6cc; }
+.badge.mutual { background: #e4e9fb; color: #2c3e8f; border: 1px solid #a9b6e8; }
+.badge.joining { background: #fff3cd; color: #5c4a00; border: 1px solid #e6d489; }
+.badge.alert { background: #fbe3e3; color: #8f1d1d; border: 1px solid #e8a9a9; }
+.card-note { font-size: 0.9rem; color: #45545c; margin: 6px 0 0; }
+
+/* 詳細 */
+.detail-head .app-name { font-size: 1.5rem; margin: 4px 0; }
+.detail-big {
+  display: flex;
+  gap: 24px;
+  background: #fff;
+  border: 1px solid #d5dee2;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 12px 0;
+}
+.detail-big .num { font-size: 2.6rem; }
+.detail-links a { display: inline-block; margin-right: 14px; }
+.detail-section {
+  background: #fff;
+  border: 1px solid #d5dee2;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 12px 0;
+}
+.detail-section h3 { margin-top: 0; }
+.back-btn {
+  background: none;
+  border: none;
+  color: #0b6e63;
+  font-size: 0.95rem;
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+/* フォーム */
+.form { display: flex; flex-direction: column; gap: 14px; max-width: 560px; }
+.form label { display: flex; flex-direction: column; gap: 5px; font-weight: 600; font-size: 0.95rem; }
+.form input[type="text"],
+.form input[type="url"],
+.form input[type="number"],
+.form input[type="date"],
+.form input[type="password"],
+.form select,
+.form textarea {
+  font-size: 1rem;
+  padding: 9px 10px;
+  border: 1px solid #b9c6cc;
+  border-radius: 8px;
+  font-weight: 400;
+  background: #fff;
+  width: 100%;
+}
+.form label.check { flex-direction: row; align-items: flex-start; gap: 8px; font-weight: 400; }
+.form label.check input { margin-top: 5px; }
+.field-note { font-size: 0.82rem; color: #66757d; font-weight: 400; }
+
+.btn {
+  display: inline-block;
+  background: #fff;
+  border: 1px solid #0b6e63;
+  color: #0b6e63;
+  border-radius: 8px;
+  padding: 9px 18px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.btn.primary { background: #0b6e63; color: #fff; }
+.btn.danger { border-color: #b03030; color: #b03030; }
+.btn.small { padding: 5px 12px; font-size: 0.88rem; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+
+/* 申込・参加者リスト */
+.item-list { display: flex; flex-direction: column; gap: 10px; }
+.item {
+  border: 1px solid #d5dee2;
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #fdfefe;
+}
+.item .meta { font-size: 0.85rem; color: #66757d; }
+.item .contact { font-weight: 700; word-break: break-all; }
+
+/* チャット */
+.chat-list { display: flex; flex-direction: column; gap: 8px; max-height: 420px; overflow-y: auto; padding: 4px 0; }
+.chat-msg { border-bottom: 1px solid #eef2f3; padding: 6px 2px; }
+.chat-msg .meta { font-size: 0.8rem; color: #66757d; }
+.chat-msg .body { white-space: pre-wrap; word-break: break-word; }
+.chat-msg .mention { color: #2c3e8f; font-weight: 700; }
+.chat-form { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.chat-form textarea {
+  font-size: 1rem;
+  padding: 9px 10px;
+  border: 1px solid #b9c6cc;
+  border-radius: 8px;
+  width: 100%;
+}
+.chat-form select { font-size: 0.95rem; padding: 6px; border-radius: 6px; border: 1px solid #b9c6cc; }
+.chat-warn { font-size: 0.85rem; color: #8f1d1d; }
+.hidden-content { color: #8a939a; font-style: italic; }
+
+/* マイページ・運営 */
+.mypage-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+.reminder {
+  background: #fff3cd;
+  border: 1px solid #e6d489;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+}
+.reminder.strong { background: #fbe3e3; border-color: #e8a9a9; }
+.admin-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.admin-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.admin-table th, .admin-table td {
+  border: 1px solid #d5dee2;
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+  word-break: break-all;
+}
+.admin-scroll { overflow-x: auto; }
+
+/* 規約など */
+.legal { background: #fff; border: 1px solid #d5dee2; border-radius: 12px; padding: 16px 18px; }
+.legal h3 { margin-top: 18px; }
+
+/* フッター */
+.site-footer {
+  max-width: 760px;
+  margin: 24px auto 0;
+  padding: 16px 14px 28px;
+  border-top: 1px solid #d5dee2;
+  font-size: 0.85rem;
+  color: #66757d;
+  text-align: center;
+}
+.site-footer p { margin: 4px 0; }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  background: #0b3b4f;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+  z-index: 50;
+  max-width: 92vw;
+  text-align: center;
+}

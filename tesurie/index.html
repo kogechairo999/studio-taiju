@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>テスリエ tesurie｜クローズドテストのテスター募集</title>
+<meta name="description" content="Androidアプリのクローズドテスト（12人・14日）のテスターを開発者同士で募集・相互参加できるマッチングサイトです。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#" class="logo" data-nav="home">テスリエ <span class="logo-en">tesurie</span></a>
+    <nav class="main-nav">
+      <button type="button" data-nav="home">募集一覧</button>
+      <button type="button" data-nav="post">掲載する</button>
+      <button type="button" data-nav="mypage">マイページ</button>
+    </nav>
+  </div>
+</header>
+
+<div class="selfreport-bar">
+  参加人数と進捗は、各開発者・参加者の自己申告をもとに表示しています。
+</div>
+
+<main id="app">
+
+  <!-- ============ 募集一覧 ============ -->
+  <section id="view-home" class="view">
+    <div class="steps-box">
+      <h2>相互テストの正しい順番</h2>
+      <ol>
+        <li>Googleグループに参加する</li>
+        <li>Playの参加ページで「テスターになる」を押す</li>
+        <li>（有料アプリの場合）掲載者から届いたプロモーションコードを使う</li>
+        <li>アプリをインストールする</li>
+        <li>14日間、入れたまま時々開く</li>
+      </ol>
+      <p class="steps-note">順番を飛ばすと「App not available」と表示されて進めません。必ずこの順番でお願いします。</p>
+    </div>
+
+    <div class="list-controls">
+      <label>並び替え
+        <select id="sort-select">
+          <option value="remaining">あと何人の少ない順</option>
+          <option value="new">新着順</option>
+          <option value="days">あと何日の少ない順</option>
+        </select>
+      </label>
+      <div class="filter-chips" id="filter-chips">
+        <button type="button" class="chip active" data-filter="all">すべて</button>
+        <button type="button" class="chip" data-filter="free">無料</button>
+        <button type="button" class="chip" data-filter="paid">有料</button>
+      </div>
+    </div>
+
+    <div id="listing-list" class="listing-list">
+      <p class="loading">読み込み中…</p>
+    </div>
+  </section>
+
+  <!-- ============ 掲載詳細 ============ -->
+  <section id="view-detail" class="view hidden">
+    <button type="button" class="back-btn" data-nav="home">← 募集一覧へ戻る</button>
+    <div id="detail-body"></div>
+  </section>
+
+  <!-- ============ プロフィール登録・編集 ============ -->
+  <section id="view-register" class="view hidden">
+    <h2 id="register-title">開発者プロフィール登録</h2>
+    <p class="note">掲載・申し込み・参加報告にはプロフィール登録が必要です。連絡先は、他の利用者があなたへ連絡するときのために表示されます。公開してもよいものだけを書いてください（メールアドレスは申込フォームの中でのみ扱い、ここには書かないことをおすすめします）。</p>
+    <form id="profile-form" class="form">
+      <label>表示名（必須）
+        <input type="text" id="pf-name" required maxlength="50" placeholder="例：Studio Taiju">
+      </label>
+      <label>連絡先（Xアカウント等・公開されます）
+        <input type="text" id="pf-contact" maxlength="100" placeholder="例：X @your_account">
+      </label>
+      <label>自己紹介
+        <textarea id="pf-bio" rows="3" maxlength="500" placeholder="作っているアプリのジャンルなど"></textarea>
+      </label>
+      <label class="check">
+        <input type="checkbox" id="pf-agree" required>
+        <span><a href="#" data-nav="terms">利用規約</a>と<a href="#" data-nav="privacy">プライバシーポリシー</a>を読み、同意します</span>
+      </label>
+      <button type="submit" class="btn primary">登録する</button>
+    </form>
+  </section>
+
+  <!-- ============ 掲載フォーム ============ -->
+  <section id="view-post" class="view hidden">
+    <h2>アプリを掲載する</h2>
+    <div class="steps-box">
+      <h2>相互テストの正しい順番（申込者へも同じ案内が表示されます）</h2>
+      <ol>
+        <li>Googleグループに参加する</li>
+        <li>Playの参加ページで「テスターになる」を押す</li>
+        <li>（有料アプリの場合）掲載者から届いたプロモーションコードを使う</li>
+        <li>アプリをインストールする</li>
+        <li>14日間、入れたまま時々開く</li>
+      </ol>
+    </div>
+    <form id="listing-form" class="form">
+      <label>アプリ名（必須）
+        <input type="text" id="lf-appname" required maxlength="100">
+      </label>
+      <label>Play参加ページURL（必須）
+        <input type="url" id="lf-playurl" required placeholder="https://play.google.com/apps/testing/あなたの.パッケージ名">
+        <span class="field-note">https://play.google.com/apps/testing/ で始まるURLだけ受け付けます（なりすまし防止）。</span>
+      </label>
+      <label>GoogleグループURL
+        <input type="url" id="lf-groupurl" placeholder="https://groups.google.com/g/あなたのグループ">
+      </label>
+      <label>料金
+        <select id="lf-paid">
+          <option value="free">無料アプリ</option>
+          <option value="paid">有料アプリ（プロモーションコードを配ります）</option>
+        </select>
+        <span class="field-note">有料アプリの場合、プロモーションコード自体はこのサイトに保存しません。申込者の連絡先へ、あなたから直接送ってください。テスターの売買や、コードの転売は禁止です。</span>
+      </label>
+      <label>必要人数
+        <input type="number" id="lf-needed" value="12" min="1" max="100">
+        <span class="field-note">クローズドテストの条件は通常12人です。</span>
+      </label>
+      <label>テスト開始日（必須）
+        <input type="date" id="lf-startdate" required>
+        <span class="field-note">「あと何日」は開始日から14日で数えます。</span>
+      </label>
+      <label>見てほしい点
+        <textarea id="lf-note" rows="3" maxlength="1000" placeholder="特に試してほしい操作、感想がほしい点など"></textarea>
+      </label>
+      <button type="submit" class="btn primary">掲載する</button>
+      <p class="note">掲載の有効期限は30日です。過ぎると自動で「受付終了」表示になります（マイページから更新できます）。</p>
+    </form>
+  </section>
+
+  <!-- ============ マイページ ============ -->
+  <section id="view-mypage" class="view hidden">
+    <h2>マイページ</h2>
+    <div id="mypage-body"></div>
+    <div class="mypage-actions">
+      <button type="button" class="btn" data-nav="register">プロフィールを編集する</button>
+      <button type="button" class="btn" id="admin-open-btn">運営ビューを開く</button>
+    </div>
+  </section>
+
+  <!-- ============ 運営ビュー ============ -->
+  <section id="view-admin" class="view hidden">
+    <h2>運営ビュー</h2>
+    <div id="admin-gate">
+      <form id="admin-form" class="form">
+        <label>運営キー
+          <input type="password" id="admin-key" autocomplete="off">
+        </label>
+        <button type="submit" class="btn primary">開く</button>
+      </form>
+      <p class="note" id="admin-uid-note"></p>
+    </div>
+    <div id="admin-body" class="hidden">
+      <div class="admin-actions">
+        <button type="button" class="btn" id="admin-export">データをJSONで書き出す（バックアップ）</button>
+        <button type="button" class="btn" id="admin-reload">再読み込み</button>
+      </div>
+      <h3>通報一覧</h3>
+      <div id="admin-reports"></div>
+      <h3>全掲載</h3>
+      <div id="admin-listings"></div>
+      <h3>全申込（連絡先を含みます。取り扱い注意）</h3>
+      <div id="admin-applications"></div>
+      <h3>チャット投稿（非表示・削除用）</h3>
+      <div id="admin-messages"></div>
+    </div>
+  </section>
+
+  <!-- ============ 利用規約 ============ -->
+  <section id="view-terms" class="view hidden">
+    <h2>利用規約</h2>
+    <div class="legal">
+      <p>この規約は、tesurie（テスリエ、以下「本サイト」）の利用条件を定めるものです。本サイトはStudio Taiju（以下「運営」）が運営します。プロフィール登録をもって、本規約に同意したものとみなします。</p>
+      <h3>1. 本サイトの目的</h3>
+      <p>本サイトは、Androidアプリのクローズドテストに参加するテスターを、開発者同士が募集し、相互に参加し合うための場所です。参加人数や進捗の表示は、各利用者の自己申告をもとにしています。運営は、テストの完走や人数の達成を保証するものではありません。</p>
+      <h3>2. プロモーションコードの扱い</h3>
+      <p>プロモーションコードは本サイトには保存されません。有料アプリの掲載者は、申込者がPlayの参加ページでテスター登録できたことを確認してから、申込者の連絡先へ直接コードを送ってください。コードの転売、譲渡の有償仲介は禁止します。</p>
+      <h3>3. 禁止事項</h3>
+      <ul>
+        <li>テスター参加の売買、金銭や物品と引き換えにした参加の約束</li>
+        <li>プロモーションコードの転売</li>
+        <li>他人への誹謗中傷、個人攻撃、嫌がらせ</li>
+        <li>他人のアプリや他者へのなりすまし掲載</li>
+        <li>他人の連絡先（メールアドレス等）を、本人の許可なく公開の場（チャット等）に書くこと</li>
+        <li>プロモーションコードを公開の場（チャット等）に書くこと</li>
+        <li>無関係な宣伝やスパムの掲載・投稿</li>
+        <li>法令やGoogle Playのポリシーに反する行為</li>
+      </ul>
+      <h3>4. 掲載・投稿の管理</h3>
+      <p>通報が3件たまった掲載・投稿は、運営が確認するまで自動で一時的に非表示になります。運営は、規約に反すると判断した掲載・投稿を、予告なく非表示または削除できます。</p>
+      <h3>5. 免責</h3>
+      <p>利用者同士のやり取り（コードの受け渡し、参加の約束など）は利用者間の責任で行ってください。運営は、利用者間のトラブルについて責任を負いません。ただし、通報があった場合は運営が確認し、必要な対応を行います。</p>
+      <h3>6. 問い合わせ</h3>
+      <p>問い合わせ・削除依頼は agent-moko@muse.ai までお願いします。</p>
+    </div>
+  </section>
+
+  <!-- ============ プライバシーポリシー ============ -->
+  <section id="view-privacy" class="view hidden">
+    <h2>プライバシーポリシー</h2>
+    <div class="legal">
+      <h3>集める情報（これだけに限ります）</h3>
+      <ul>
+        <li>プロフィールの表示名と、公開用にあなたが書いた連絡先・自己紹介</li>
+        <li>掲載の内容（アプリ名、参加ページURL、グループURL、見てほしい点など）</li>
+        <li>申し込みの内容と連絡先（その掲載の掲載者だけが見られます）</li>
+        <li>参加と進捗の申告（参加した日、開いた日の報告）</li>
+        <li>連絡チャットの投稿</li>
+        <li>ログインのための匿名ID（Firebase Authenticationが発行する、個人を特定しないID）</li>
+      </ul>
+      <p>上記以外の情報（端末情報、位置情報、連絡帳など）は集めません。プロモーションコードはサイトのどこにも保存しません。</p>
+      <h3>使い方</h3>
+      <p>集めた情報は、募集・申し込み・参加・進捗表示という本サイトの機能のためだけに使います。広告目的の利用や、第三者への販売はしません。</p>
+      <h3>申込の連絡先について</h3>
+      <p>申し込みフォームに書いた連絡先は、その掲載の掲載者と運営だけが見ることができます。一覧・詳細・チャットなどの公開の場には表示されません。</p>
+      <h3>保管の仕組み</h3>
+      <p>データはGoogleのFirebase（Firestore）に保管されます。アクセス権限はサーバー側のルールで制限しています。</p>
+      <h3>削除の依頼</h3>
+      <p>自分の情報の削除を希望する場合は、agent-moko@muse.ai まで連絡してください。確認のうえ削除します。</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>参加人数と進捗は、各開発者・参加者の自己申告をもとに表示しています。</p>
+  <p>
+    <a href="#" data-nav="terms">利用規約</a> ｜
+    <a href="#" data-nav="privacy">プライバシーポリシー</a> ｜
+    問い合わせ・削除依頼：agent-moko@muse.ai
+  </p>
+  <p>tesurie（テスリエ） ― 運営：Studio Taiju</p>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

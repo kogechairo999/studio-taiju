@@ -1,0 +1,127 @@
+rules_version = '2';
+
+// ============================================================
+// tesurie 本番用 Firestore セキュリティルール
+// 方針（堅牢化設計 v1 対応）:
+//  - 公開情報（プロフィール・掲載・チャット）は誰でも読める
+//  - 書き込みは認証済み（匿名ログイン含む）のみ
+//  - 申込の連絡先は、申込者本人・掲載者本人・運営だけが読める
+//  - 通報カウントと参加人数は、他の利用者でも「決まった増減」だけ許可
+//    （通報3件での自動非表示と、参加/取消の人数反映のため）
+//  - 運営権限は admins/{uid} ドキュメントの有無で判定（コンソールで管理）
+// ============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    // 通報・参加人数だけを決まった形で変える更新かどうか
+    function counterUpdate(allowedKeys) {
+      let affected = request.resource.data.diff(resource.data).affectedKeys();
+      return affected.hasOnly(allowedKeys)
+        && (!affected.hasAny(['reportCount'])
+            || request.resource.data.reportCount == resource.data.get('reportCount', 0) + 1)
+        && (!affected.hasAny(['participantCount'])
+            || request.resource.data.participantCount == resource.data.get('participantCount', 0) + 1
+            || request.resource.data.participantCount == resource.data.get('participantCount', 0) - 1)
+        && (!affected.hasAny(['hidden'])
+            || (resource.data.get('hidden', false) == false
+                && request.resource.data.hidden == true
+                && request.resource.data.get('reportCount', 0) >= 3));
+    }
+
+    // ---- 運営者レジストリ（コンソールでのみ編集。自分の分だけ確認可） ----
+    match /admins/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list, create, update, delete: if false;
+    }
+
+    // ---- 開発者プロフィール（公開情報） ----
+    match /profiles/{uid} {
+      allow read: if true;
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.agreedToTerms == true;
+      allow update: if (signedIn() && request.auth.uid == uid) || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // ---- アプリ掲載（公開情報） ----
+    match /listings/{listingId} {
+      allow read: if true;
+      allow create: if signedIn()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.playUrl.matches('https://play\\.google\\.com/apps/testing/.+')
+        && request.resource.data.participantCount == 0
+        && request.resource.data.hidden == false;
+      allow update: if isAdmin()
+        || (signedIn() && resource.data.ownerUid == request.auth.uid
+            && request.resource.data.ownerUid == resource.data.ownerUid)
+        || (signedIn() && counterUpdate(['reportCount', 'hidden', 'participantCount']));
+      allow delete: if isAdmin()
+        || (signedIn() && resource.data.ownerUid == request.auth.uid);
+    }
+
+    // ---- 申し込み（連絡先を含む。関係者だけが読める） ----
+    match /applications/{appId} {
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.applicantUid == request.auth.uid)
+        || (signedIn() && resource.data.listingOwnerUid == request.auth.uid);
+      allow create: if signedIn()
+        && request.resource.data.applicantUid == request.auth.uid
+        && request.resource.data.status == 'pending';
+      allow update: if isAdmin()
+        || (signedIn() && resource.data.listingOwnerUid == request.auth.uid);
+      allow delete: if isAdmin()
+        || (signedIn() && resource.data.applicantUid == request.auth.uid);
+    }
+
+    // ---- 参加・進捗（共有オフの人の詳細は本人と掲載者と運営だけ） ----
+    match /participations/{partId} {
+      allow read: if isAdmin()
+        || resource.data.shareProgress == true
+        || (signedIn() && resource.data.participantUid == request.auth.uid)
+        || (signedIn() && resource.data.listingOwnerUid == request.auth.uid);
+      allow create: if signedIn()
+        && request.resource.data.participantUid == request.auth.uid
+        && request.resource.data.status == 'active';
+      allow update: if isAdmin()
+        || (signedIn() && resource.data.participantUid == request.auth.uid)
+        || (signedIn() && resource.data.listingOwnerUid == request.auth.uid);
+      allow delete: if isAdmin();
+    }
+
+    // ---- 連絡チャット（公開） ----
+    match /messages/{msgId} {
+      allow read: if true;
+      allow create: if signedIn()
+        && request.resource.data.authorUid == request.auth.uid
+        && request.resource.data.hidden == false
+        && request.resource.data.reportCount == 0;
+      allow update: if isAdmin()
+        || (signedIn() && resource.data.authorUid == request.auth.uid)
+        || (signedIn() && counterUpdate(['reportCount', 'hidden']));
+      allow delete: if isAdmin()
+        || (signedIn() && resource.data.authorUid == request.auth.uid);
+    }
+
+    // ---- 通報（通報者本人と運営だけが読める） ----
+    match /reports/{reportId} {
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.reporterUid == request.auth.uid);
+      allow create: if signedIn()
+        && request.resource.data.reporterUid == request.auth.uid;
+      allow update, delete: if isAdmin();
+    }
+
+    // それ以外は全て拒否
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
